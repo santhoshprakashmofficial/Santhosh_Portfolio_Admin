@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Santhosh Prakash M - Personal Portfolio",
-    "description": "Santhosh Prakash M is a Junior Software Engineer and Web Developer in Madurai, India, specializing in Shopify, WordPress, frontend development and website optimization.",
+    "description": "Santhosh Prakash M is a Software Engineer and Web Developer in Madurai, India, specializing in Shopify, WordPress, frontend development and website optimization.",
     "keywords": "Santhosh Prakash, web developer, Shopify developer, WordPress developer, frontend developer, Madurai",
     "url": "",
     "favicon": "assets/images/my-avatar.png",
@@ -12,9 +12,9 @@
     "template": "bento",
     "mode": "dark",
     "allowToggle": true,
-    "palette": "gold",
-    "accent": "#ffdb70",
-    "accent2": "#ff9f43",
+    "palette": "lime",
+    "accent": "#a3e635",
+    "accent2": "#22c55e",
     "font": "auto",
     "corners": "rounded",
     "tintIcons": true,
