@@ -10,7 +10,7 @@
   },
   "theme": {
     "template": "terminal",
-    "mode": "dark",
+    "mode": "light",
     "allowToggle": true,
     "palette": "gold",
     "accent": "#ffdb70",
