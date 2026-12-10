@@ -10,7 +10,7 @@
   },
   "theme": {
     "template": "brutal",
-    "mode": "light",
+    "mode": "dark",
     "allowToggle": true,
     "palette": "lime",
     "accent": "#a3e635",
