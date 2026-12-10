@@ -52,13 +52,16 @@ Vercel → **Deployments** → the ⋯ menu on the latest deployment → **Redep
 Open **https://your-site.vercel.app/admin** and enter your password.
 
 ### Theme & Design
-- **4 complete templates.** Click one and the whole site changes; your content carries over.
+- **7 complete templates.** Click one and the whole site changes; your content carries over.
   | Template | Style |
   |---|---|
   | **Classic** | Your original card layout: profile sidebar and tabbed pages |
   | **Aurora** | Modern one-page site with glass cards, glowing gradients, an orbiting photo and floating chips |
   | **Editorial** | Magazine look: huge serif headlines, numbered sections, a scrolling ticker, project images that follow the cursor |
   | **Bento** | A grid of tiles with skill rings, a live local clock, scrolling tech-stack rows and a project mosaic |
+  | **Terminal** | Developer style: code-editor tabs, command-line prompts, a git-log timeline and JSON stats |
+  | **Neo-Brutal** | Bold and playful: thick outlines, hard shadows, colour blocks, stickers and a spinning badge |
+  | **Swiss** | Poster style: strict grid, giant type, bold colour blocks and duotone images |
 - **10 colour palettes** (Gold, Ocean, Emerald, Violet, Sunset, Rose, Lime, Crimson, Royal, Mono), or pick any two colours yourself.
 - **Dark / Light / Auto mode.** Auto follows the visitor's device setting. You can also show a light/dark switch to visitors; their choice is remembered.
 - **9 font pairs**, corner style (Rounded / Soft / Sharp), animations on or off, and a Custom CSS box.
@@ -78,6 +81,8 @@ Open **https://your-site.vercel.app/admin** and enter your password.
 | **Backup & History** | **Version history** (bring back any earlier Publish), download or restore a backup, undo all changes |
 
 - The live preview updates as you type, and jumps to the section you are editing.
+- Menu links scroll smoothly to each section and keep the address clean (no `#portfolio` in the URL).
+- The Blog starts with 3 sample posts. Edit or replace them under **Blog**, or hide the Blog in **Menu & Pages**.
 - Uploaded images are compressed to WebP automatically.
 - **Publish** (or Ctrl/Cmd + S) saves everything in one commit, and Vercel updates the site in about a minute.
 
@@ -91,7 +96,7 @@ npm run dev
 In this mode, Publish writes directly into `content.json` and `assets/uploads/`. Commit and push to put the changes live. You only need Node.js 18 or newer; nothing else to install.
 
 ## Also included
-- Every template works on phones, with a mobile menu and no sideways scrolling.
+- Every template is tested on phones (320–430px), tablets (768–1024px), laptops and wide screens (1920px), in light and dark mode, with no sideways scrolling.
 - Fade-in animations, animated counters, skill bars and rings. These are switched off automatically for visitors who prefer reduced motion.
 - Structured data for Google (`Person` schema), a themed 404 page, a sitemap and `robots.txt`.
 

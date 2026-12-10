@@ -78,15 +78,13 @@ const showPage = (target, push) => {
   navLinks.forEach((l) => l.classList.toggle('active', l.dataset.target === target));
   window.scrollTo(0, 0);
   if (window.pfRewatch) window.pfRewatch(pages.filter((p) => p.dataset.page === target)[0]);
-  if (push) { try { history.replaceState(null, '', '#' + target); } catch (e) { /* preview frame */ } }
 };
 window.portfolioShowPage = showPage;
 
-navLinks.forEach((link) => link.addEventListener('click', () => showPage(link.dataset.target, true)));
+navLinks.forEach((link) => link.addEventListener('click', () => showPage(link.dataset.target)));
 
-// open the page named in the URL, e.g. yoursite.com/#portfolio
-if (location.hash) showPage(location.hash.slice(1), false);
-window.addEventListener('hashchange', () => showPage(location.hash.slice(1), false));
+// old links like yoursite.com/#portfolio still open the right page (features.js then removes the #)
+if (location.hash) showPage(decodeURIComponent(location.hash.slice(1)));
 
 // ---------- floating "View Resume" button hides while scrolling down ----------
 const resumeBtn = $('.resume-float');

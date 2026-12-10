@@ -159,6 +159,26 @@
     Object.keys(map).forEach(function (id) { spy.observe(d.getElementById(id)); });
   }
 
+  // ---------- clean URLs: smooth-scroll to sections without adding #section to the address ----------
+  function scrollToId(id, smooth) {
+    var t = id && d.getElementById(id);
+    if (!t) return false;
+    t.scrollIntoView({ behavior: smooth && animate ? 'smooth' : 'auto', block: 'start' });
+    return true;
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) { e.preventDefault(); window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'auto' }); return; }
+    if (scrollToId(id, true)) e.preventDefault();
+  });
+  if (location.hash && !preview) {
+    var startId = decodeURIComponent(location.hash.slice(1));
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    if (!window.portfolioShowPage) window.addEventListener('load', function () { scrollToId(startId, false); });
+  }
+
   // ---------- project filter (one-page templates) ----------
   $$('[data-pf-filters]').forEach(function (bar) {
     var scope = bar.closest('section') || d;

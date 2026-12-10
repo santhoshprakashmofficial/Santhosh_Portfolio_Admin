@@ -242,7 +242,7 @@ html[data-template="bento"] { scroll-behavior: smooth; scroll-padding-top: 100px
   .bt-c-8, .bt-c-7, .bt-c-12 { grid-column: span 6; }
   .bt-c-6, .bt-c-5, .bt-c-4 { grid-column: span 3; }
   .bt-c-3 { grid-column: span 3; }
-  .bt-photo { grid-row: span 1; min-height: 380px; }
+  .bt-photo { grid-row: span 2; min-height: 300px; }
   .bt-intro { min-height: 400px; }
   .bt-projects { grid-template-columns: repeat(2, 1fr); }
   .bt-tl.bt-c-6, .bt-service.bt-c-6, .bt-form-tile, .bt-info { grid-column: span 6; }

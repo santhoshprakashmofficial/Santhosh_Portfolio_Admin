@@ -67,5 +67,5 @@
 [data-form-btn][disabled] { opacity: .6; cursor: not-allowed; }
 
 /* never allow sideways scrolling on phones */
-html[data-template="aurora"], html[data-template="editorial"], html[data-template="bento"] { overflow-x: clip; }
-body.tpl-aurora, body.tpl-editorial, body.tpl-bento { overflow-x: clip; }
+html[data-template]:not([data-template="classic"]) { overflow-x: clip; }
+body:not(.tpl-classic) { overflow-x: clip; }
