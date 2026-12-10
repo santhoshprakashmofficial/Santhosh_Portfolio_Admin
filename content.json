@@ -9,7 +9,7 @@
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "brutal",
+    "template": "bento",
     "mode": "dark",
     "allowToggle": true,
     "palette": "lime",
@@ -114,7 +114,7 @@
     },
     "blog": {
       "enabled": false,
-      "label": "Blogs"
+      "label": "Blog"
     },
     "contact": {
       "enabled": true,
@@ -132,8 +132,8 @@
       "enabled": true,
       "items": [
         {
-          "value": "2.5",
-          "suffix": "+",
+          "value": "3",
+          "suffix": "",
           "label": "Years of experience"
         },
         {
@@ -476,15 +476,7 @@
     "posts": [
       {
         "title": "New post",
-        "category": "Love",
-        "date": "2026-12-12",
-        "image": "assets/uploads/blog-1-t9bu2.webp",
-        "excerpt": "",
-        "url": ""
-      },
-      {
-        "title": "New post",
-        "category": "Love",
+        "category": "",
         "date": "2026-12-12",
         "image": "assets/uploads/blog-1-t9bu2.webp",
         "excerpt": "",
