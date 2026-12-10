@@ -1,0 +1,103 @@
+/* Classic template: theme colours, light mode and new sections */
+
+:root {
+  --orange-yellow-crayola: var(--accent);
+  --vegas-gold: color-mix(in srgb, var(--accent) 72%, #6b5a2a);
+  --text-gradient-yellow: linear-gradient(to right, var(--accent), var(--accent-2));
+  --bg-gradient-yellow-1: linear-gradient(to bottom right, var(--accent) 0%, rgba(var(--accent-rgb), 0) 50%);
+  --bg-gradient-yellow-2: linear-gradient(135deg, rgba(var(--accent-rgb), .25) 0%, rgba(var(--accent-rgb), 0) 59.86%), var(--eerie-black-1);
+  --ff-poppins: var(--font-body);
+}
+
+body { font-family: var(--font-body); }
+.name, .h2, .h3, .article-title { font-family: var(--font-head); }
+
+.service-item:hover::after { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.avatar-box { background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent)); }
+.avatar-box::before { background: linear-gradient(135deg, var(--accent), var(--accent-2), #fff, var(--accent)); }
+@keyframes avatarGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(var(--accent-rgb), .35); }
+  50% { box-shadow: 0 0 30px rgba(var(--accent-2-rgb), .6); }
+}
+
+.cl-svc-icon { width: 40px; height: 40px; margin: auto; }
+.cl-raw-icon { filter: none !important; }
+
+/* availability */
+.cl-available { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--light-gray); }
+
+/* stats */
+.cl-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0 35px; }
+.cl-stat {
+  position: relative; padding: 18px 16px; border-radius: 14px; background: var(--border-gradient-onyx); z-index: 1;
+  box-shadow: var(--shadow-1);
+}
+.cl-stat::before { content: ""; position: absolute; inset: 1px; border-radius: inherit; background: var(--bg-gradient-jet); z-index: -1; }
+.cl-stat strong { display: block; font-size: 28px; font-weight: 600; line-height: 1.1; background: var(--text-gradient-yellow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cl-stat strong span { display: inline; }
+.cl-stat > span { display: block; margin-top: 6px; font-size: 13px; color: var(--light-gray-70); }
+@media (min-width: 580px) { .cl-stats { grid-template-columns: repeat(4, 1fr); } }
+
+/* tools */
+.cl-tools { margin-top: 30px; }
+.cl-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.cl-chips li {
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; color: var(--white-2);
+  background: var(--eerie-black-1); border: 1px solid var(--jet); transition: var(--transition-1);
+}
+.cl-chips li:hover { border-color: var(--accent); color: var(--accent); }
+
+/* portfolio extras */
+.cl-project-desc { margin: 6px 0 0 10px; font-size: 13px; color: var(--light-gray-70); line-height: 1.5; }
+.cl-project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0 10px; }
+.cl-project-tags span { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: rgba(var(--accent-rgb), .12); color: var(--accent); }
+
+/* classic form button reuse */
+.form-btn ion-icon { font-size: 16px; }
+
+/* ---------- LIGHT MODE ---------- */
+[data-theme="light"] {
+  --jet: hsl(240, 6%, 88%);
+  --onyx: hsl(240, 8%, 95%);
+  --eerie-black-1: #ffffff;
+  --eerie-black-2: #ffffff;
+  --smoky-black: hsl(240, 10%, 96%);
+  --white-1: hsl(240, 10%, 8%);
+  --white-2: hsl(240, 8%, 12%);
+  --light-gray: hsl(240, 4%, 30%);
+  --light-gray-70: hsla(240, 4%, 30%, .78);
+  --bg-gradient-onyx: linear-gradient(to bottom right, #ffffff 3%, hsl(240, 8%, 95%) 97%);
+  --bg-gradient-jet: linear-gradient(to bottom right, hsla(240, 8%, 97%, .9) 0%, hsla(0, 0%, 100%, 0) 100%), #ffffff;
+  --border-gradient-onyx: linear-gradient(to bottom right, hsl(240, 6%, 86%) 0%, hsla(240, 6%, 86%, 0) 50%);
+  --bg-gradient-yellow-2: linear-gradient(135deg, rgba(var(--accent-rgb), .22) 0%, rgba(var(--accent-rgb), 0) 59.86%), #ffffff;
+  --vegas-gold: color-mix(in srgb, var(--accent) 55%, #3a2f10);
+  --shadow-1: -4px 8px 24px hsla(240, 20%, 20%, .08);
+  --shadow-2: 0 16px 30px hsla(240, 20%, 20%, .08);
+  --shadow-3: 0 16px 40px hsla(240, 20%, 20%, .10);
+  --shadow-4: 0 25px 50px hsla(240, 20%, 20%, .06);
+  --shadow-5: 0 24px 80px hsla(240, 20%, 20%, .10);
+}
+[data-theme="light"] body { background: var(--smoky-black); }
+[data-theme="light"] .navbar { background: hsla(0, 0%, 100%, .8); }
+[data-theme="light"] .overlay { background: hsl(240, 10%, 20%); }
+[data-theme="light"] .select-item button:hover { --eerie-black-2: hsl(240, 8%, 94%); }
+[data-theme="light"] .service-item-title, [data-theme="light"] .project-title { color: var(--white-2); }
+[data-theme="light"] strong, [data-theme="light"] .clients .timeline-text strong { color: color-mix(in srgb, var(--accent) 60%, #000); }
+[data-theme="light"] .about-text strong { color: color-mix(in srgb, var(--accent) 60%, #000); }
+[data-theme="light"] .cl-stat strong { background: linear-gradient(to right, color-mix(in srgb, var(--accent) 70%, #000), color-mix(in srgb, var(--accent-2) 70%, #000)); -webkit-background-clip: text; background-clip: text; }
+[data-theme="light"] .navbar-link.active, [data-theme="light"] .filter-item button.active, [data-theme="light"] .info_more-btn,
+[data-theme="light"] .timeline-list span, [data-theme="light"] .project-category, [data-theme="light"] .blog-category { color: color-mix(in srgb, var(--accent) 62%, #000); }
+[data-theme="light"] .cl-project-tags span { color: color-mix(in srgb, var(--accent) 55%, #000); }
+[data-theme="light"] .resume-float, [data-theme="light"] p.project-password {
+  color: var(--white-2); background: rgba(255, 255, 255, .85); border-color: var(--jet);
+}
+[data-theme="light"] .form-btn:not(:disabled) { color: color-mix(in srgb, var(--accent) 62%, #000); }
+[data-theme="light"] .skill-progress-bg { background: var(--jet); }
+[data-theme="light"] .timeline-item::after { box-shadow: 0 0 0 4px var(--jet); }
+[data-theme="light"] .sidebar, [data-theme="light"] article { border-color: var(--jet); }
+[data-theme="light"] .cl-chips li { color: var(--white-2); background: var(--onyx); }
+[data-theme="light"] .cl-chips li:hover { color: color-mix(in srgb, var(--accent) 60%, #000); }
+[data-theme="light"] .mapbox iframe { filter: none; }
+[data-theme="light"] .pf-tint { background: color-mix(in srgb, var(--accent) 75%, #000); }
+[data-theme="light"] .icon-box, [data-theme="light"] .icon-box ion-icon { color: color-mix(in srgb, var(--accent) 60%, #000); }
+[data-theme="light"] .social-link { color: var(--light-gray-70); }

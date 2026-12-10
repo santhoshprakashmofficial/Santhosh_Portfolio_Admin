@@ -1,0 +1,508 @@
+{
+  "site": {
+    "title": "Santhosh Prakash M - Personal Portfolio",
+    "description": "Santhosh Prakash M is a Junior Software Engineer and Web Developer in Madurai, India, specializing in Shopify, WordPress, frontend development and website optimization.",
+    "keywords": "Santhosh Prakash, web developer, Shopify developer, WordPress developer, frontend developer, Madurai",
+    "url": "",
+    "favicon": "assets/images/my-avatar.png",
+    "shareImage": "assets/images/my-avatar.png",
+    "googleAnalyticsId": ""
+  },
+  "theme": {
+    "template": "classic",
+    "mode": "dark",
+    "allowToggle": true,
+    "palette": "gold",
+    "accent": "#ffdb70",
+    "accent2": "#ff9f43",
+    "font": "auto",
+    "corners": "rounded",
+    "tintIcons": true,
+    "animations": true,
+    "customCss": ""
+  },
+  "features": {
+    "backToTop": true,
+    "scrollProgress": true,
+    "whatsapp": {
+      "enabled": true,
+      "number": "+917639444369",
+      "message": "Hi Santhosh! I saw your portfolio and would like to talk about a project."
+    },
+    "footerText": "Designed & built by Santhosh Prakash M"
+  },
+  "profile": {
+    "name": "Santhosh Prakash M",
+    "title": "Junior Software Engineer",
+    "avatar": "assets/images/my-avatar.png",
+    "tagline": "I build fast, beautiful Shopify & WordPress websites that turn visitors into customers.",
+    "roles": [
+      "Shopify Developer",
+      "WordPress Developer",
+      "Frontend Developer",
+      "Website Optimizer"
+    ],
+    "availability": {
+      "enabled": true,
+      "text": "Available for freelance projects"
+    },
+    "primaryButton": "View my work",
+    "secondaryButton": "Download CV",
+    "timezone": "Asia/Kolkata",
+    "contactsButtonText": "Show Contacts",
+    "contacts": [
+      {
+        "icon": "mail-outline",
+        "label": "Email",
+        "value": "santhoshprakashm.official@gmail.com",
+        "link": "mailto:santhoshprakashm.official@gmail.com"
+      },
+      {
+        "icon": "phone-portrait-outline",
+        "label": "Phone",
+        "value": "+91 7639 444 369",
+        "link": "tel:+917639444369"
+      },
+      {
+        "icon": "calendar-outline",
+        "label": "Birthday",
+        "value": "Oct 03, 2001",
+        "link": ""
+      },
+      {
+        "icon": "location-outline",
+        "label": "Location",
+        "value": "Madurai, Tamilnadu, India",
+        "link": ""
+      }
+    ],
+    "socials": [
+      {
+        "icon": "call-sharp",
+        "label": "Call",
+        "url": "tel:+917639444369"
+      },
+      {
+        "icon": "logo-linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/santhosh-prakash-m-5282701aa/"
+      },
+      {
+        "icon": "logo-x",
+        "label": "X",
+        "url": "https://x.com/sandy_offc"
+      },
+      {
+        "icon": "logo-instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/myself__sandy__?igsh=NHB0b2VuNXJrbnV3"
+      }
+    ]
+  },
+  "pages": {
+    "about": {
+      "enabled": true,
+      "label": "About"
+    },
+    "resume": {
+      "enabled": true,
+      "label": "Resume"
+    },
+    "portfolio": {
+      "enabled": true,
+      "label": "Portfolio"
+    },
+    "blog": {
+      "enabled": false,
+      "label": "Blog"
+    },
+    "contact": {
+      "enabled": true,
+      "label": "Contact"
+    }
+  },
+  "about": {
+    "heading": "About me",
+    "paragraphs": [
+      "I’m a passionate **Web Developer** and **Junior Software Engineer** based in Madurai, India, specializing in Shopify, WordPress, and responsive web design. I enjoy transforming complex requirements into clean, efficient, and user-friendly digital solutions.",
+      "My focus is on building websites that are functional, visually appealing, and optimized for performance and usability. I work on creating seamless, mobile-first experiences while ensuring strong SEO, speed, and accessibility standards.",
+      "I develop and customize web platforms to deliver engaging user experiences, combining technical expertise with a keen eye for detail. My goal is to create websites that effectively communicate your brand identity while being intuitive and easy to use."
+    ],
+    "stats": {
+      "enabled": true,
+      "items": [
+        {
+          "value": "2.5",
+          "suffix": "+",
+          "label": "Years of experience"
+        },
+        {
+          "value": "100",
+          "suffix": "+",
+          "label": "Government projects (NJEDA)"
+        },
+        {
+          "value": "10",
+          "suffix": "+",
+          "label": "Live client websites"
+        },
+        {
+          "value": "4",
+          "suffix": "",
+          "label": "Core services"
+        }
+      ]
+    },
+    "services": {
+      "enabled": true,
+      "heading": "What i'm doing",
+      "items": [
+        {
+          "icon": "assets/images/shopify.png",
+          "title": "Shopify development",
+          "text": "I build scalable and high-performing Shopify stores tailored to business needs.\n\nI handle product management, collections, inventory, and order workflows to ensure smooth store operations.\n\nI develop and customize Shopify themes using Liquid, HTML, CSS, and JavaScript to create visually appealing and user-friendly eCommerce experiences.\n\nI also integrate third-party apps, optimize store performance, and implement SEO best practices to improve visibility and conversion rates while maintaining consistent branding."
+        },
+        {
+          "icon": "assets/images/wordpress.png",
+          "title": "WordPress development",
+          "text": "I develop and maintain WordPress websites that are flexible, secure, and easy to manage.\n\nI customize themes using HTML, CSS, PHP, and JavaScript to achieve tailored designs and functionality.\n\nI handle plugin integration, website updates, and content management while ensuring optimal performance.\n\nI also implement best practices like caching, image optimization, and security enhancements to deliver fast, reliable, and secure websites."
+        },
+        {
+          "icon": "assets/images/icon-dev.svg",
+          "title": "Frontend development",
+          "text": "I create modern, responsive, and user-friendly interfaces using HTML5, CSS3, and JavaScript.\n\nI focus on building mobile-first designs and ensure compatibility across all browsers and devices.\n\nI collaborate closely with designers and backend teams to deliver seamless UI integration.\n\nI also optimize frontend performance using techniques like lazy loading, clean code structure, and accessibility improvements."
+        },
+        {
+          "icon": "assets/images/web-optimize.png",
+          "title": "Website optimization",
+          "text": "I improve website performance, speed, and search engine visibility to deliver better user experiences.\n\nI implement SEO strategies, optimize Core Web Vitals, and enhance loading speed through caching, image compression, and code minification.\n\nMy focus is on building fast, efficient, and scalable websites that perform well across all devices and platforms."
+        }
+      ]
+    },
+    "highlights": {
+      "enabled": true,
+      "heading": "Roles & Responsibilities",
+      "items": [
+        "Successfully contributed to nearly **100+ government projects** under the **New Jersey Economic Development Authority (NJEDA)** program, delivering high quality web solutions tailored to program goals and compliance requirements.",
+        "Collaborated with cross-functional teams to build scalable web applications",
+        "Played a key role in **Front-end development, Shopify and WordPress customization**, and integration of digital tools to streamline user experiences for public-facing platforms.",
+        "Optimized websites for Speed, SEO, and Core Web Vitals",
+        "Handled Testing, Deployment, and Post-launch optimization"
+      ]
+    },
+    "testimonials": {
+      "enabled": false,
+      "heading": "Testimonials",
+      "items": [
+        {
+          "avatar": "assets/images/avatar-1.png",
+          "name": "Client name",
+          "text": "Write what this client said about working with you."
+        },
+        {
+          "avatar": "assets/images/avatar-2.png",
+          "name": "Client name",
+          "text": "Write what this client said about working with you."
+        }
+      ]
+    },
+    "clients": {
+      "enabled": false,
+      "heading": "Clients",
+      "items": [
+        {
+          "logo": "assets/images/logo-1-color.png",
+          "name": "Client 1",
+          "url": ""
+        },
+        {
+          "logo": "assets/images/logo-2-color.png",
+          "name": "Client 2",
+          "url": ""
+        },
+        {
+          "logo": "assets/images/logo-3-color.png",
+          "name": "Client 3",
+          "url": ""
+        },
+        {
+          "logo": "assets/images/logo-4-color.png",
+          "name": "Client 4",
+          "url": ""
+        }
+      ]
+    }
+  },
+  "resume": {
+    "heading": "Resume",
+    "experience": {
+      "enabled": true,
+      "heading": "Experience",
+      "items": [
+        {
+          "title": "Junior Software Engineer",
+          "organization": "@ Egrove Systems Pvt. Ltd",
+          "organizationUrl": "https://www.egrovesys.com/",
+          "period": "December 2023 — Present",
+          "text": "2.5 Years of experience in Shopify, WordPress, and responsive web design. Skilled in optimizing websites for performance, usability, and mobile-first experiences."
+        }
+      ]
+    },
+    "education": {
+      "enabled": true,
+      "heading": "Education",
+      "items": [
+        {
+          "title": "BE - Computer Science & Engineering",
+          "score": "8.5 CGPA",
+          "period": "2019 — 2023",
+          "text": "NPR College of Engineering & Technology"
+        },
+        {
+          "title": "HSC",
+          "score": "77%",
+          "period": "2018 — 2019",
+          "text": "EBG Matriculation Higher Secondary School"
+        },
+        {
+          "title": "SSLC",
+          "score": "92%",
+          "period": "2016 — 2017",
+          "text": "EBG Matriculation Higher Secondary School"
+        }
+      ]
+    },
+    "skills": {
+      "enabled": true,
+      "heading": "My skills",
+      "items": [
+        {
+          "name": "Shopify Development",
+          "percent": 90
+        },
+        {
+          "name": "WordPress Development",
+          "percent": 95
+        },
+        {
+          "name": "Frontend Development (HTML, CSS, JS)",
+          "percent": 90
+        },
+        {
+          "name": "Website Performance Optimization",
+          "percent": 80
+        },
+        {
+          "name": "SEO & Core Web Vitals",
+          "percent": 85
+        }
+      ]
+    },
+    "tools": {
+      "enabled": true,
+      "heading": "Tech stack",
+      "items": [
+        "Shopify",
+        "Liquid",
+        "WordPress",
+        "PHP",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "SEO",
+        "Core Web Vitals",
+        "Responsive Design"
+      ]
+    },
+    "certifications": {
+      "enabled": false,
+      "heading": "Certifications",
+      "items": [
+        {
+          "title": "Certificate name",
+          "issuer": "Issuing organisation",
+          "year": "2025",
+          "url": ""
+        }
+      ]
+    },
+    "resumeButton": {
+      "enabled": true,
+      "text": "View Resume",
+      "file": "assets/Santhosh-Prakash-Resume.pdf"
+    }
+  },
+  "portfolio": {
+    "heading": "Portfolio",
+    "intro": "",
+    "allLabel": "All",
+    "projects": [
+      {
+        "title": "AgriFlavor Foods",
+        "category": "Wordpress Development",
+        "url": "https://www.agriflavorfoods.com/",
+        "image": "assets/images/agriflavor.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": true,
+        "note": ""
+      },
+      {
+        "title": "Wayne Radiology",
+        "category": "Wordpress Development",
+        "url": "https://www.wayneradiology.com/",
+        "image": "assets/images/wayne-radiology.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": true,
+        "note": ""
+      },
+      {
+        "title": "Zayco",
+        "category": "Shopify Development",
+        "url": "https://www.zayco.com/",
+        "image": "assets/images/zayco.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "The Butler Cafe",
+        "category": "Wordpress Development",
+        "url": "https://www.thebutlercafe.com/",
+        "image": "assets/images/butler-cafe.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "A1 Uniform City",
+        "category": "Shopify Development",
+        "url": "https://a1uniformcity.com/",
+        "image": "assets/images/a1uniform.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "Dylangels Cakeshop",
+        "category": "Wordpress Development",
+        "url": "https://www.dylangelscakeshop.com/",
+        "image": "assets/images/dylangels-cakeshop.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "Envy the Style Salon",
+        "category": "Wordpress Development",
+        "url": "https://www.envythestylesalon.com/",
+        "image": "assets/images/envy-salon.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "Tala Shruti",
+        "category": "Wordpress Development",
+        "url": "https://www.talashruti.com/",
+        "image": "assets/images/tala-shruthi.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "Anatolian Arts",
+        "category": "Wordpress Development",
+        "url": "https://anatolian.theopenxpress.com/",
+        "image": "assets/images/anatolian.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "Essential Blend Studios",
+        "category": "Wordpress Development",
+        "url": "https://www.essentialblendstudios.com/",
+        "image": "assets/images/essential-blends.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "Start Glazin",
+        "category": "Wordpress Development",
+        "url": "https://www.startglazin.com/",
+        "image": "assets/images/star-glazin.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": ""
+      },
+      {
+        "title": "China 2 India",
+        "category": "Shopify Development",
+        "url": "https://clone-ecommerce.myshopify.com/",
+        "image": "assets/images/china2india.webp",
+        "description": "",
+        "tags": [],
+        "year": "",
+        "featured": false,
+        "note": "Use this password: clonecommerce@123!!"
+      }
+    ]
+  },
+  "blog": {
+    "heading": "Blog",
+    "posts": [
+      {
+        "title": "Your first blog post",
+        "category": "Web Development",
+        "date": "2026-01-01",
+        "image": "assets/images/blog-1.jpg",
+        "excerpt": "A short summary of the post.",
+        "url": ""
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contact",
+    "intro": "Have a project in mind? Let’s build something great together.",
+    "navButton": "Hire me",
+    "map": {
+      "enabled": true,
+      "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d245.6008522815744!2d78.14441737479937!3d9.966067800000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c6707e0ee4eb%3A0x67f42b014a02c343!2s2%2F1191-3%2C%20GR%20Nagar%2C%20Madurai%2C%20Tamil%20Nadu%20625014!5e0!3m2!1sen!2sin!4v1775210435490!5m2!1sen!2sin"
+    },
+    "form": {
+      "enabled": true,
+      "heading": "Get in Touch",
+      "web3formsKey": "9e9f1e24-14d7-4615-807f-78aed37be911",
+      "emailSubject": "New interest received from Portfolio Website",
+      "namePlaceholder": "Full name",
+      "emailPlaceholder": "Email address",
+      "messagePlaceholder": "Your Message",
+      "buttonText": "Send Message",
+      "successMessage": "Message sent successfully!",
+      "errorMessage": "Something went wrong. Please email me directly."
+    }
+  }
+}

@@ -1,0 +1,222 @@
+/* Features shared by every template */
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement;
+  var $ = function (s, el) { return (el || d).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || d).querySelectorAll(s)); };
+  var preview = root.hasAttribute('data-preview');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var animate = !root.classList.contains('no-anim') && !reduce;
+
+  // ---------- light / dark toggle ----------
+  $$('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      if (!preview) { try { localStorage.setItem('pf-theme', next); } catch (e) { /* private mode */ } }
+    });
+  });
+
+  // ---------- toast ----------
+  var toastEl = $('[data-toast]'), toastTimer;
+  function toast(msg, isError) {
+    if (!toastEl) return;
+    $('[data-toast-text]', toastEl).textContent = msg;
+    toastEl.classList.toggle('error', !!isError);
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 4000);
+  }
+  window.pfToast = toast;
+
+  // ---------- contact form (Web3Forms, stays on page) ----------
+  $$('[data-form]').forEach(function (form) {
+    var btn = $('[data-form-btn]', form);
+    var check = function () { if (btn) btn.disabled = !form.checkValidity(); };
+    $$('[data-form-input]', form).forEach(function (i) { i.addEventListener('input', check); });
+    check();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) return;
+      if (preview) { toast('Preview only: the form works on your live site.'); return; }
+      var label = btn && $('span', btn), original = label ? label.textContent : '';
+      if (btn) btn.disabled = true;
+      if (label) label.textContent = 'Sending...';
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (data) { if (!r.ok || data.success === false) throw new Error(data.message); }); })
+        .then(function () { form.reset(); toast(form.dataset.success || 'Message sent successfully!'); })
+        .catch(function () { toast(form.dataset.error || 'Something went wrong. Please try again.', true); })
+        .then(function () { if (label) label.textContent = original; check(); });
+    });
+  });
+
+  // ---------- scroll: progress bar, back to top, header state ----------
+  var progress = $('[data-progress]'), toTop = $('[data-to-top]'), header = $('[data-header]');
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY || root.scrollTop;
+    var max = (root.scrollHeight - window.innerHeight) || 1;
+    if (progress) progress.style.transform = 'scaleX(' + Math.min(1, y / max) + ')';
+    if (toTop) toTop.classList.toggle('show', y > 600);
+    if (header) header.classList.toggle('scrolled', y > 20);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'auto' }); });
+
+  // ---------- counters ----------
+  function runCounter(el) {
+    var raw = String(el.getAttribute('data-count'));
+    var target = parseFloat(raw.replace(/[^\d.]/g, ''));
+    if (isNaN(target) || !animate) return;
+    var decimals = (raw.split('.')[1] || '').length;
+    var start = null, dur = 1600;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---------- skill bars ----------
+  function runSkill(el) {
+    if (!animate) return;
+    var w = el.getAttribute('data-skill') + '%';
+    el.style.width = '0%';
+    el.style.transition = 'width 1.4s cubic-bezier(.2,.7,.2,1)';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.width = w; }); });
+  }
+
+  // ---------- reveal on scroll ----------
+  var watched = $$('[data-reveal], [data-count], [data-skill]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.hasAttribute('data-reveal')) el.classList.add('in');
+        if (el.hasAttribute('data-count')) runCounter(el);
+        if (el.hasAttribute('data-skill')) runSkill(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    watched.forEach(function (el) { io.observe(el); });
+    // Classic template: elements inside hidden tabs become visible later
+    window.pfRewatch = function (scope) {
+      $$('[data-reveal]:not(.in), [data-count], [data-skill]', scope).forEach(function (el) { io.unobserve(el); io.observe(el); });
+    };
+  } else {
+    watched.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // ---------- typed roles ----------
+  $$('[data-typed]').forEach(function (el) {
+    var words; try { words = JSON.parse(el.getAttribute('data-typed')); } catch (e) { return; }
+    if (!words || words.length < 2 || !animate) return;
+    var i = 0, ch = words[0].length, deleting = true;
+    setTimeout(function tick() {
+      var w = words[i];
+      if (deleting) {
+        ch--;
+        if (ch <= 0) { deleting = false; i = (i + 1) % words.length; }
+      } else {
+        ch++;
+        if (ch >= words[i].length) { deleting = true; el.textContent = words[i]; return setTimeout(tick, 1800); }
+      }
+      el.textContent = words[i].slice(0, Math.max(0, ch)) || '​';
+      setTimeout(tick, deleting ? 40 : 75);
+    }, 2200);
+  });
+
+  // ---------- one-page templates: mobile menu, active link, smooth scroll ----------
+  var nav = $('[data-nav]');
+  var navToggle = $('[data-nav-toggle]');
+  if (nav && navToggle) {
+    navToggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+      d.body.classList.toggle('pf-nav-open', open);
+    });
+    $$('a', nav).forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); d.body.classList.remove('pf-nav-open'); navToggle.setAttribute('aria-expanded', 'false'); });
+    });
+  }
+  var spyLinks = $$('[data-spy] a[href^="#"]');
+  if (spyLinks.length && 'IntersectionObserver' in window) {
+    var map = {};
+    spyLinks.forEach(function (a) { var s = d.getElementById(a.getAttribute('href').slice(1)); if (s) map[s.id] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          spyLinks.forEach(function (a) { a.classList.remove('active'); });
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { spy.observe(d.getElementById(id)); });
+  }
+
+  // ---------- project filter (one-page templates) ----------
+  $$('[data-pf-filters]').forEach(function (bar) {
+    var scope = bar.closest('section') || d;
+    var items = $$('[data-pf-item]', scope);
+    $$('[data-pf-filter]', bar).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-pf-filter');
+        $$('[data-pf-filter]', bar).forEach(function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
+        items.forEach(function (it) {
+          var show = v === 'all' || it.getAttribute('data-cat') === v;
+          it.classList.toggle('pf-hidden', !show);
+        });
+      });
+    });
+  });
+
+  // ---------- expandable text ----------
+  $$('[data-expand]').forEach(function (btn) {
+    var box = btn.previousElementSibling;
+    if (!box) return;
+    // hide button if text is short
+    requestAnimationFrame(function () { if (box.scrollHeight <= box.clientHeight + 4) btn.hidden = true; });
+    btn.addEventListener('click', function () {
+      var open = box.classList.toggle('open');
+      btn.textContent = open ? btn.getAttribute('data-less') : btn.getAttribute('data-more');
+    });
+  });
+
+  // ---------- image that follows the cursor (Editorial project list) ----------
+  var follow = $('[data-follow-img]');
+  if (follow && window.matchMedia && matchMedia('(hover: hover) and (min-width: 900px)').matches) {
+    var img = $('img', follow);
+    $$('[data-follow-src]').forEach(function (row) {
+      row.addEventListener('mouseenter', function () { img.src = row.getAttribute('data-follow-src'); follow.classList.add('show'); });
+      row.addEventListener('mouseleave', function () { follow.classList.remove('show'); });
+      row.addEventListener('mousemove', function (e) { follow.style.transform = 'translate(' + (e.clientX + 24) + 'px,' + (e.clientY - 110) + 'px)'; });
+    });
+  }
+
+  // ---------- spotlight on cards (Bento / Aurora) ----------
+  $$('[data-spotlight]').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // ---------- live local clock (Bento) ----------
+  $$('[data-clock]').forEach(function (el) {
+    var tz = el.getAttribute('data-tz') || undefined;
+    function tick() {
+      try { el.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: tz }); }
+      catch (e) { el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+    }
+    tick(); setInterval(tick, 15000);
+  });
+
+  // footer year
+  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <script>if (!/\/$/.test(location.pathname) && !/\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search);</script>
+  <title>Portfolio Admin</title>
+  <link rel="icon" href="../assets/images/my-avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="loginForm">
+      <div class="login-logo"><ion-icon name="lock-closed-outline"></ion-icon></div>
+      <h1>Portfolio Admin</h1>
+      <p class="muted">Enter your admin password to edit your site.</p>
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn primary wide" type="submit" id="loginBtn">Log in</button>
+      <p class="error" id="loginError" hidden></p>
+      <div class="setup" id="setupBox" hidden></div>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="Menu"><ion-icon name="menu-outline"></ion-icon></button>
+      <div class="brand"><span class="dot"></span> Portfolio Admin</div>
+      <span class="pill" id="modePill"></span>
+      <span class="saved-state" id="savedState"></span>
+      <div class="spacer"></div>
+      <a class="btn ghost hide-mobile" href="../" target="_blank" rel="noopener"><ion-icon name="open-outline"></ion-icon> View site</a>
+      <button class="btn ghost" id="previewBtn"><ion-icon name="eye-outline"></ion-icon> <span class="hide-mobile">Preview</span></button>
+      <button class="btn primary" id="publishBtn"><ion-icon name="cloud-upload-outline"></ion-icon> <span>Publish</span></button>
+      <button class="icon-btn" id="logoutBtn" title="Log out" aria-label="Log out"><ion-icon name="log-out-outline"></ion-icon></button>
+    </header>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <div class="layout">
+      <nav class="tabs" id="tabs"></nav>
+      <main class="editor" id="editor"></main>
+      <section class="preview" id="preview">
+        <div class="preview-bar">
+          <span class="muted">Live preview</span>
+          <div class="spacer"></div>
+          <button class="seg active" data-width="100%" title="Desktop"><ion-icon name="desktop-outline"></ion-icon></button>
+          <button class="seg" data-width="390px" title="Phone"><ion-icon name="phone-portrait-outline"></ion-icon></button>
+          <button class="icon-btn only-mobile" id="closePreview" aria-label="Close preview"><ion-icon name="close-outline"></ion-icon></button>
+        </div>
+        <div class="frame-wrap"><iframe id="frame" title="Preview"></iframe></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <input type="file" id="filePicker" hidden>
+
+  <script src="../lib/core.js"></script>
+  <script src="../lib/templates/classic.js"></script>
+  <script src="../lib/templates/aurora.js"></script>
+  <script src="../lib/templates/editorial.js"></script>
+  <script src="../lib/templates/bento.js"></script>
+  <script src="../lib/render.js"></script>
+  <script src="./schema.js"></script>
+  <script src="./admin.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
