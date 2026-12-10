@@ -240,11 +240,11 @@
       "heading": "Experience",
       "items": [
         {
-          "title": "Junior Software Engineer",
+          "title": "Software Engineer",
           "organization": "@ Egrove Systems Pvt. Ltd",
           "organizationUrl": "https://www.egrovesys.com/",
           "period": "December 2023 — Present",
-          "text": "2.5 Years of experience in Shopify, WordPress, and responsive web design. Skilled in optimizing websites for performance, usability, and mobile-first experiences."
+          "text": "3 Years of experience in Shopify, WordPress, and responsive web design. Skilled in optimizing websites for performance, usability, and mobile-first experiences."
         }
       ]
     },
@@ -473,7 +473,16 @@
   },
   "blog": {
     "heading": "Blog",
-    "posts": []
+    "posts": [
+      {
+        "title": "New post",
+        "category": "",
+        "date": "2026-12-12",
+        "image": "assets/uploads/blog-1-t9bu2.webp",
+        "excerpt": "",
+        "url": ""
+      }
+    ]
   },
   "contact": {
     "heading": "Contact",
