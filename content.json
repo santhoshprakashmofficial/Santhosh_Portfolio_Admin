@@ -9,12 +9,12 @@
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "classic",
-    "mode": "dark",
+    "template": "swiss",
+    "mode": "light",
     "allowToggle": true,
-    "palette": "lime",
-    "accent": "#a3e635",
-    "accent2": "#22c55e",
+    "palette": "gold",
+    "accent": "#ffdb70",
+    "accent2": "#ff9f43",
     "font": "auto",
     "corners": "rounded",
     "tintIcons": true,
