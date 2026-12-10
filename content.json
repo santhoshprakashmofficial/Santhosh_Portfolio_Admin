@@ -114,7 +114,7 @@
     },
     "blog": {
       "enabled": false,
-      "label": "Blog"
+      "label": "Blogs"
     },
     "contact": {
       "enabled": true,
@@ -472,7 +472,7 @@
     ]
   },
   "blog": {
-    "heading": "Blog",
+    "heading": "Blogs",
     "posts": [
       {
         "title": "New post",
