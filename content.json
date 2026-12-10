@@ -9,7 +9,7 @@
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "classic",
+    "template": "bento",
     "mode": "dark",
     "allowToggle": true,
     "palette": "gold",
@@ -473,16 +473,7 @@
   },
   "blog": {
     "heading": "Blog",
-    "posts": [
-      {
-        "title": "Your first blog post",
-        "category": "Web Development",
-        "date": "2026-01-01",
-        "image": "assets/images/blog-1.jpg",
-        "excerpt": "A short summary of the post.",
-        "url": ""
-      }
-    ]
+    "posts": []
   },
   "contact": {
     "heading": "Contact",
