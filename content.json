@@ -4,13 +4,13 @@
     "description": "Santhosh Prakash M is a Software Engineer and Web Developer in Madurai, India, specializing in Shopify, WordPress, frontend development and website optimization.",
     "keywords": "Santhosh Prakash, web developer, Shopify developer, WordPress developer, frontend developer, Madurai",
     "url": "",
-    "favicon": "assets/images/my-avatar.png",
-    "shareImage": "assets/images/my-avatar.png",
+    "favicon": "assets/uploads/my-new-avatar-eovkq-f7s6m.webp",
+    "shareImage": "assets/uploads/my-new-avatar-eovkq-f7s6m.webp",
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "skeuo",
-    "mode": "light",
+    "template": "blueprint",
+    "mode": "dark",
     "allowToggle": true,
     "palette": "gold",
     "accent": "#ffdb70",
@@ -125,7 +125,7 @@
   "about": {
     "heading": "About me",
     "paragraphs": [
-      "I’m a passionate **Web Developer** and **Junior Software Engineer** based in Madurai, India, specializing in Shopify, WordPress, and responsive web design. I enjoy transforming complex requirements into clean, efficient, and user-friendly digital solutions.",
+      "I’m a passionate **Web Developer** and **Software Engineer** based in Madurai, India, specializing in Shopify, WordPress, and responsive web design. I enjoy transforming complex requirements into clean, efficient, and user-friendly digital solutions.",
       "My focus is on building websites that are functional, visually appealing, and optimized for performance and usability. I work on creating seamless, mobile-first experiences while ensuring strong SEO, speed, and accessibility standards.",
       "I develop and customize web platforms to deliver engaging user experiences, combining technical expertise with a keen eye for detail. My goal is to create websites that effectively communicate your brand identity while being intuitive and easy to use."
     ],
@@ -170,7 +170,7 @@
         },
         {
           "icon": "assets/images/icon-dev.svg",
-          "title": "Frontend development",
+          "title": "Frontend Web development",
           "text": "I create modern, responsive, and user-friendly interfaces using HTML5, CSS3, and JavaScript.\n\nI focus on building mobile-first designs and ensure compatibility across all browsers and devices.\n\nI collaborate closely with designers and backend teams to deliver seamless UI integration.\n\nI also optimize frontend performance using techniques like lazy loading, clean code structure, and accessibility improvements."
         },
         {
@@ -282,7 +282,7 @@
           "percent": 90
         },
         {
-          "name": "WordPress Development",
+          "name": "85WordPress Development",
           "percent": 95
         },
         {
