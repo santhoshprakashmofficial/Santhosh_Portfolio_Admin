@@ -39,7 +39,8 @@
     "roles": [
       "Shopify Developer",
       "WordPress Developer",
-      "Frontend Developer",
+      "Software Engineer",
+      "Frontend Web Developer",
       "Website Optimizer"
     ],
     "availability": {
@@ -473,16 +474,7 @@
   },
   "blog": {
     "heading": "Blogs",
-    "posts": [
-      {
-        "title": "New post",
-        "category": "",
-        "date": "2026-12-12",
-        "image": "assets/uploads/blog-1-t9bu2.webp",
-        "excerpt": "",
-        "url": ""
-      }
-    ]
+    "posts": []
   },
   "contact": {
     "heading": "Contact",
