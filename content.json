@@ -9,8 +9,8 @@
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "skeuo",
-    "mode": "system",
+    "template": "glass",
+    "mode": "light",
     "allowToggle": true,
     "palette": "gold",
     "accent": "#ffdb70",
