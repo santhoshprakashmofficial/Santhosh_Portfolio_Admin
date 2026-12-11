@@ -9,7 +9,7 @@
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "blueprint",
+    "template": "ide",
     "mode": "dark",
     "allowToggle": true,
     "palette": "gold",
@@ -494,7 +494,9 @@
       "messagePlaceholder": "Your Message",
       "buttonText": "Send Message",
       "successMessage": "Message sent successfully!",
-      "errorMessage": "Something went wrong. Please email me directly."
+      "errorMessage": "Something went wrong. Please email me directly.",
+      "successTitle": "Message sent!",
+      "againText": "Send another message"
     }
   }
 }
