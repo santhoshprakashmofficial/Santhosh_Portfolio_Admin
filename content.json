@@ -10,7 +10,7 @@
   },
   "theme": {
     "template": "skeuo",
-    "mode": "light",
+    "mode": "system",
     "allowToggle": true,
     "palette": "gold",
     "accent": "#ffdb70",
