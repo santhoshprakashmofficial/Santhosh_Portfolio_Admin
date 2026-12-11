@@ -9,7 +9,7 @@
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "glass",
+    "template": "brutalist",
     "mode": "light",
     "allowToggle": true,
     "palette": "gold",
