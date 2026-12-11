@@ -113,7 +113,7 @@
       "label": "Portfolio"
     },
     "blog": {
-      "enabled": false,
+      "enabled": true,
       "label": "Blogs"
     },
     "contact": {
