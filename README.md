@@ -104,10 +104,13 @@ Every message sent from your contact form goes to up to 3 places at once:
 | Where | How to turn it on | Cost |
 |---|---|---|
 | **Admin → Inbox** (with a bell badge, sound and browser pop-up while the Admin is open) | Vercel → your project → **Storage** → **Create Database** → **Upstash for Redis** → connect it to this project. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` itself. **Redeploy**. | Free |
-| **WhatsApp** on your phone | Open [CallMeBot’s WhatsApp page](https://www.callmebot.com/blog/free-api-whatsapp-messages/), save the bot number shown there, and send it *“I allow callmebot to send me messages”* on WhatsApp. It replies with your API key. Add `WHATSAPP_PHONE` (e.g. `+919876543210`) and `CALLMEBOT_API_KEY` in Vercel → Settings → Environment Variables. **Redeploy**. | Free (personal use) |
+| **WhatsApp**, option A: **Meta WhatsApp Cloud API** (official) | developers.facebook.com → Create app → Business → add WhatsApp. Add your own number as a recipient and create a permanent System User token. Set `WHATSAPP_PHONE`, `WA_CLOUD_TOKEN`, `WA_PHONE_NUMBER_ID`. For alerts at any time, create an approved *Utility* template with 3 variables (name, email, message) and set `WA_TEMPLATE` to its name. | Meta charges a small fee per template message |
+| **WhatsApp**, option B: **Green-API** | Free *Developer* instance at green-api.com, linked by QR to a **spare** WhatsApp number, which then messages your main number. Set `WHATSAPP_PHONE`, `GREEN_API_INSTANCE`, `GREEN_API_TOKEN`, `GREEN_API_URL`. | Free (3 chats) |
+| **WhatsApp**, option C: **CallMeBot** | Only when its sign-up numbers are available. Set `WHATSAPP_PHONE`, `CALLMEBOT_API_KEY`. | Free |
+| **Telegram** (recommended backup) | Telegram → **@BotFather** → `/newbot` → put the token in `TELEGRAM_BOT_TOKEN` and redeploy. Send “hi” to your bot, then Admin → Inbox → **Find my Telegram chat ID** → put it in `TELEGRAM_CHAT_ID` and redeploy. | Free |
 | **Email** | Your **Web3Forms access key** in Admin → Contact → Contact form (already set up). Optional server-side backup: `RESEND_API_KEY` + `NOTIFY_EMAIL` from [resend.com](https://resend.com). | Free |
 
-Then open **Admin → Inbox → Send test notification** to check WhatsApp and email.
+Then open **Admin → Inbox → Send test notification** to check WhatsApp, Telegram and email. If you fill in more than one WhatsApp option, the first one in the order A, B, C is used.
 
 - After sending, visitors see a **“Message sent, Priya!”** panel inside the form, drawn in the current template’s own colours, fonts and buttons (a red one if it fails).
 - Spam protection: a hidden bot-trap field and a limit of 5 messages per visitor per 10 minutes.
@@ -145,5 +148,8 @@ In this mode, Publish writes directly into `content.json` and `assets/uploads/`.
 | Publish fails with GitHub 404 | Check the spelling of `GITHUB_REPO`, `GITHUB_BRANCH` (main or master?) and `GITHUB_DIR`. |
 | The live site didn't change | Wait about a minute. Vercel → Deployments should show a new build from the "(via admin)" commit. |
 | WhatsApp test says “failed: … APIKey is invalid” | Check `CALLMEBOT_API_KEY` and that `WHATSAPP_PHONE` is the same number you activated (with country code), then redeploy. |
+| WhatsApp (Meta) “outside the 24-hour window” | Free-form messages only go through within 24 h of you messaging the business number. Create a Utility template and set `WA_TEMPLATE`. |
+| WhatsApp (Meta) “token expired” | The 24-hour test token was used. Create a permanent System User token. |
+| Telegram “chat not found” | Send “hi” to your bot first, then use **Find my Telegram chat ID**. |
 | Inbox says “Not set up: add Upstash Redis” | Connect Upstash for Redis to the project (Storage tab) and redeploy. |
 | "The admin API could not be reached" | The `api/` folder or `vercel.json` didn't get pushed, or the Vercel Root Directory points to the wrong folder. |

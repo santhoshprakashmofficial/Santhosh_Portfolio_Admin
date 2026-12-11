@@ -913,7 +913,8 @@
     // ---- notification status / setup ----
     var chips = el('div', { class: 'chans' }, [
       chip(ch.inbox !== 'none' ? true : false, 'Admin inbox', ch.inbox === 'redis' ? 'On: saved in Upstash Redis' : ch.inbox === 'local' ? 'On: saved on this computer' : 'Not set up: add Upstash Redis'),
-      chip(ch.whatsapp, 'WhatsApp', ch.whatsapp ? 'On: sent to your WhatsApp' : 'Not set up'),
+      chip(ch.whatsapp ? true : false, 'WhatsApp', ch.whatsapp ? 'On via ' + ({ meta: 'Meta Cloud API', greenapi: 'Green-API', callmebot: 'CallMeBot' }[ch.whatsapp] || ch.whatsapp) : 'Not set up'),
+      chip(ch.telegram ? true : false, 'Telegram', ch.telegram ? 'On: sent by your bot' : 'Not set up'),
       chip(w3 || ch.email ? true : false, 'Email', [w3 ? 'Web3Forms' : '', ch.email ? 'Resend' : ''].filter(Boolean).join(' + ') || 'Not set up'),
       chip(perm === 'granted' ? true : 'warn', 'Browser alerts', perm === 'granted' ? 'On while the Admin is open' : perm === 'denied' ? 'Blocked in browser settings' : perm === 'unsupported' ? 'Not supported here' : 'Off')
     ]);
@@ -922,21 +923,35 @@
         var b = e.currentTarget; b.disabled = true;
         api('messages', { method: 'POST', body: { action: 'test' } }).then(function (d) {
           var n = d.notified || {};
-          var txt = 'WhatsApp: ' + n.whatsapp + ' · Email (Resend): ' + n.email;
-          toast(/failed/.test(txt) ? txt : (n.whatsapp === 'sent' || n.email === 'sent' ? 'Test sent! ' + txt : 'Nothing is set up to send yet. ' + txt), /failed/.test(txt) ? 'error' : 'ok', 9000);
+          var txt = 'WhatsApp: ' + n.whatsapp + ' · Telegram: ' + n.telegram + ' · Email (Resend): ' + n.email;
+          var any = [n.whatsapp, n.telegram, n.email].indexOf('sent') > -1;
+          toast(/failed/.test(txt) ? txt : (any ? 'Test sent! ' + txt : 'Nothing is set up to send yet. ' + txt), /failed/.test(txt) ? 'error' : 'ok', 12000);
         }).catch(function (err) { toast(err.message, 'error'); }).then(function () { b.disabled = false; });
       }}, [icon('paper-plane-outline'), 'Send test notification']),
+      el('button', { class: 'btn small', type: 'button', onclick: function (e) {
+        var b = e.currentTarget; b.disabled = true;
+        api('messages', { method: 'POST', body: { action: 'telegramChats' } }).then(function (d) {
+          var c = d.chats || [];
+          if (!c.length) toast('No chats found yet. Send any message (e.g. “hi”) to your bot in Telegram, then click again.', 'error', 9000);
+          else { prompt('Your Telegram chat ID' + (c[0].name ? ' (' + c[0].name + ')' : '') + '. Copy it into TELEGRAM_CHAT_ID in Vercel:', c.map(function (x) { return x.id; }).join(', ')); }
+        }).catch(function (err) { toast(err.message, 'error', 8000); }).then(function () { b.disabled = false; });
+      }}, [icon('paper-plane'), 'Find my Telegram chat ID']),
       perm === 'default' ? el('button', { class: 'btn small', type: 'button', onclick: function () {
         Notification.requestPermission().then(function () { renderEditor(true); });
       }}, [icon('notifications-outline'), 'Turn on browser alerts']) : null
     ]);
     var steps = el('ol', { class: 'steps' }, [
       el('li', { html: '<b>Admin inbox</b>: in Vercel open your project → <b>Storage</b> → <b>Create Database</b> → <b>Upstash for Redis</b> (free) → connect it to this project. Vercel adds <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> for you. Then <b>Redeploy</b>.' }),
-      el('li', { html: '<b>WhatsApp</b> (free, CallMeBot): open <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">callmebot.com WhatsApp page</a>, save the bot number it shows, and send it <i>“I allow callmebot to send me messages”</i> on WhatsApp. It replies with your API key. In Vercel → Settings → Environment Variables add <code>WHATSAPP_PHONE</code> (e.g. <code>+919876543210</code>) and <code>CALLMEBOT_API_KEY</code>, then <b>Redeploy</b>.' }),
+      el('li', { html: '<b>WhatsApp</b>, pick <u>one</u> option, add its variables in Vercel → Settings → Environment Variables, then <b>Redeploy</b>. <code>WHATSAPP_PHONE</code> is always your own number with country code, e.g. <code>+919876543210</code>.' +
+        '<ul class="sub">' +
+        '<li><b>Meta WhatsApp Cloud API</b> (official): <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com</a> → Create app → Business → add <b>WhatsApp</b>. Add your number as a recipient, then create a permanent token (Business Settings → System users → Generate token with <i>whatsapp_business_messaging</i>). Variables: <code>WA_CLOUD_TOKEN</code>, <code>WA_PHONE_NUMBER_ID</code>. For alerts at any time, create a <i>Utility</i> template with 3 variables (name, email, message) and set <code>WA_TEMPLATE</code> to its name.</li>' +
+        '<li><b>Green-API</b> (sends from a spare WhatsApp number to yours): sign up at <a href="https://green-api.com/en" target="_blank" rel="noopener">green-api.com</a>, create a free <i>Developer</i> instance and scan its QR code with the <u>spare</u> phone. Variables: <code>GREEN_API_INSTANCE</code>, <code>GREEN_API_TOKEN</code>, <code>GREEN_API_URL</code> (the apiUrl shown, e.g. <code>https://7103.api.greenapi.com</code>).</li>' +
+        '<li><b>CallMeBot</b> (when it has free numbers again): <code>CALLMEBOT_API_KEY</code>.</li></ul>' }),
+      el('li', { html: '<b>Telegram</b> (free, instant, recommended as a backup): in Telegram open <b>@BotFather</b> → <code>/newbot</code> → copy the token into <code>TELEGRAM_BOT_TOKEN</code> and redeploy. Send “hi” to your new bot, click <b>Find my Telegram chat ID</b> above, put the number in <code>TELEGRAM_CHAT_ID</code>, and redeploy again.' }),
       el('li', { html: '<b>Email</b>: put your Web3Forms access key in <b>Contact → Contact form</b> (free, emails go to the address you registered). Optional backup from the server: add <code>RESEND_API_KEY</code> and <code>NOTIFY_EMAIL</code> (resend.com, free).' }),
       el('li', { html: '<b>Browser alerts</b>: click <b>Turn on browser alerts</b>. While this Admin is open you get a pop-up and a sound for each new message (checked every 45 seconds).' })
     ]);
-    var allOn = ch.inbox !== 'none' && ch.whatsapp && (w3 || ch.email);
+    var allOn = ch.inbox !== 'none' && (ch.whatsapp || ch.telegram) && (w3 || ch.email);
     var setup = el('details', { class: 'tool notify-setup', open: !allOn }, [
       el('summary', {}, [icon('settings-outline'), el('b', { text: 'Notification setup' }), el('span', { class: 'muted', text: allOn ? ' All set' : ' Some channels are not set up' })]),
       el('div', { class: 'notify-body' }, [chips, actions, steps])

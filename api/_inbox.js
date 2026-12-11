@@ -6,7 +6,7 @@
 //     (UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN also work.)
 //   • Local (npm run dev): saved to .data/messages.json
 //
-// WhatsApp (CallMeBot, free for personal notifications):  WHATSAPP_PHONE, CALLMEBOT_API_KEY
+// WhatsApp (Meta Cloud API, Green-API or CallMeBot) and Telegram: see the functions below.
 // Email backup from the server (optional, Resend):          RESEND_API_KEY, NOTIFY_EMAIL, (RESEND_FROM)
 const fs = require('fs');
 const path = require('path');
@@ -97,18 +97,62 @@ async function allowed(ip) {
 // ---------------- notifications ----------------
 function channels() {
   return {
-    whatsapp: Boolean(env('WHATSAPP_PHONE') && env('CALLMEBOT_API_KEY')),
+    whatsapp: waProvider() || false,
+    telegram: Boolean(env('TELEGRAM_BOT_TOKEN') && env('TELEGRAM_CHAT_ID')),
     email: Boolean(env('RESEND_API_KEY') && env('NOTIFY_EMAIL')),
     inbox: storage()
   };
 }
 
-async function whatsapp(text) {
-  const phone = env('WHATSAPP_PHONE').replace(/[^\d+]/g, '');
-  const key = env('CALLMEBOT_API_KEY');
-  if (!phone || !key) return 'off';
-  const url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(phone) +
-    '&text=' + encodeURIComponent(text.slice(0, 1500)) + '&apikey=' + encodeURIComponent(key);
+// WhatsApp: works with whichever provider you set up (first match wins).
+//   1. Meta WhatsApp Cloud API (official):  WA_CLOUD_TOKEN, WA_PHONE_NUMBER_ID, WHATSAPP_PHONE  [+ WA_TEMPLATE]
+//   2. Green-API (your spare WhatsApp number): GREEN_API_INSTANCE, GREEN_API_TOKEN, WHATSAPP_PHONE [+ GREEN_API_URL]
+//   3. CallMeBot (free, when sign-ups are open): CALLMEBOT_API_KEY, WHATSAPP_PHONE
+function waProvider() {
+  const to = env('WHATSAPP_PHONE');
+  if (!to) return null;
+  if (env('WA_CLOUD_TOKEN') && env('WA_PHONE_NUMBER_ID')) return 'meta';
+  if (env('GREEN_API_INSTANCE') && env('GREEN_API_TOKEN')) return 'greenapi';
+  if (env('CALLMEBOT_API_KEY')) return 'callmebot';
+  return null;
+}
+const digits = (s) => String(s || '').replace(/\D/g, '');
+const flat = (s, n) => String(s || '').replace(/[\r\n\t]+/g, ' ').replace(/ {4,}/g, '   ').trim().slice(0, n) || '-';
+
+async function whatsapp(text, msg) {
+  const p = waProvider();
+  if (!p) return 'off';
+  const to = digits(env('WHATSAPP_PHONE'));
+
+  if (p === 'meta') {
+    const url = 'https://graph.facebook.com/' + (env('WA_GRAPH_VERSION') || 'v25.0') + '/' + env('WA_PHONE_NUMBER_ID') + '/messages';
+    const tpl = env('WA_TEMPLATE');
+    const payload = tpl
+      ? { messaging_product: 'whatsapp', to, type: 'template', template: { name: tpl, language: { code: env('WA_TEMPLATE_LANG') || 'en' },
+          components: tpl === 'hello_world' ? [] : [{ type: 'body', parameters: [
+            { type: 'text', text: flat(msg.name, 60) }, { type: 'text', text: flat(msg.email, 100) }, { type: 'text', text: flat(msg.message, 900) }] }] } }
+      : { messaging_product: 'whatsapp', to, type: 'text', text: { body: text.slice(0, 4000), preview_url: false } };
+    const res = await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + env('WA_CLOUD_TOKEN'), 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(9000) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || j.error) {
+      const e = j.error || {};
+      const hint = e.code === 131047 || /24 hours|re-engage/i.test(e.message || '') ? ' (outside the 24-hour window: set WA_TEMPLATE to an approved template)' : e.code === 190 ? ' (token expired: use a permanent System User token)' : '';
+      throw new Error('WhatsApp (Meta) said: ' + (e.message || 'HTTP ' + res.status).slice(0, 160) + hint);
+    }
+    return 'sent';
+  }
+
+  if (p === 'greenapi') {
+    const base = (env('GREEN_API_URL') || 'https://api.green-api.com').replace(/\/+$/, '');
+    const url = base + '/waInstance' + env('GREEN_API_INSTANCE') + '/sendMessage/' + env('GREEN_API_TOKEN');
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId: to + '@c.us', message: text.slice(0, 4000) }), signal: AbortSignal.timeout(9000) });
+    const body = await res.text();
+    if (!res.ok || !/idMessage/.test(body)) throw new Error('WhatsApp (Green-API) said: ' + (body || 'HTTP ' + res.status).replace(/\s+/g, ' ').slice(0, 160));
+    return 'sent';
+  }
+
+  const url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent('+' + to) +
+    '&text=' + encodeURIComponent(text.slice(0, 1500)) + '&apikey=' + encodeURIComponent(env('CALLMEBOT_API_KEY'));
   const res = await fetch(url, { signal: AbortSignal.timeout(9000) });
   const body = await res.text();
   const ok = /queued|sent|success/i.test(body);
@@ -117,6 +161,35 @@ async function whatsapp(text) {
     throw new Error('WhatsApp (CallMeBot) said: ' + body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160));
   }
   return 'sent';
+}
+
+// Telegram (free, instant, no limits): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+async function telegram(text) {
+  const token = env('TELEGRAM_BOT_TOKEN'), chat = env('TELEGRAM_CHAT_ID');
+  if (!token || !chat) return 'off';
+  const res = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chat, text: text.replace(/\*/g, '').slice(0, 4000), disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(9000)
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.ok) throw new Error('Telegram said: ' + (j.description || 'HTTP ' + res.status).slice(0, 160));
+  return 'sent';
+}
+
+// Helper for the Admin: find your Telegram chat id after you message your bot.
+async function telegramChats() {
+  const token = env('TELEGRAM_BOT_TOKEN');
+  if (!token) throw new Error('Add TELEGRAM_BOT_TOKEN in Vercel first, then redeploy.');
+  const res = await fetch('https://api.telegram.org/bot' + token + '/getUpdates', { signal: AbortSignal.timeout(9000) });
+  const j = await res.json().catch(() => ({}));
+  if (!j.ok) throw new Error('Telegram said: ' + (j.description || 'HTTP ' + res.status));
+  const seen = {};
+  (j.result || []).forEach((u) => {
+    const c = (u.message || u.channel_post || u.my_chat_member || {}).chat;
+    if (c) seen[c.id] = { id: String(c.id), name: c.title || [c.first_name, c.last_name].filter(Boolean).join(' ') || c.username || '' };
+  });
+  return Object.values(seen);
 }
 
 const escHtml = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -150,9 +223,9 @@ async function notify(msg, siteName) {
     '*Name:* ' + msg.name + '\n*Email:* ' + msg.email + '\n\n' + msg.message.slice(0, 1200) +
     (msg.message.length > 1200 ? '…' : '') + '\n\n— reply: mailto:' + msg.email;
   const subject = 'New message from ' + msg.name + ' — ' + (siteName || 'Portfolio');
-  const [w, e] = await Promise.allSettled([whatsapp(text), email(subject, msg)]);
+  const [w, t, e] = await Promise.allSettled([whatsapp(text, msg), telegram(text), email(subject, msg)]);
   const res = (r) => (r.status === 'fulfilled' ? r.value : 'failed: ' + r.reason.message);
-  return { whatsapp: res(w), email: res(e) };
+  return { whatsapp: res(w), telegram: res(t), email: res(e) };
 }
 
-module.exports = { storage, list, add, save, allowed, channels, notify };
+module.exports = { storage, list, add, save, allowed, channels, notify, telegramChats };

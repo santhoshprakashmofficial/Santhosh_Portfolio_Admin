@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
 
   const site = siteName();
   const notified = await inbox.notify(msg, site === 'Portfolio' ? (clean(b.site, 80) || site) : site);
-  const delivered = saved || notified.whatsapp === 'sent' || notified.email === 'sent';
+  const delivered = saved || notified.whatsapp === 'sent' || notified.telegram === 'sent' || notified.email === 'sent';
   send(res, delivered ? 200 : 502, {
     success: delivered,
     saved, notified,

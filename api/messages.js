@@ -18,6 +18,7 @@ module.exports = async (req, res) => {
         const result = await inbox.notify({ name: 'Test from your Admin', email: 'test@example.com', message: 'If you can read this, notifications are working. 🎉' }, 'Portfolio');
         return send(res, 200, { channels: ch, notified: result });
       }
+      if (b.action === 'telegramChats') return send(res, 200, { chats: await inbox.telegramChats() });
       if (ch.inbox === 'none') return send(res, 400, { error: 'Inbox storage is not set up yet.' });
       let all = await inbox.list();
       const ids = new Set([].concat(b.ids || b.id || []));
