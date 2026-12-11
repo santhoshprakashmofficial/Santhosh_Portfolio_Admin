@@ -259,3 +259,7 @@ html[data-template="swiss"] { scroll-behavior: smooth; scroll-padding-top: 70px;
   .sw-skill-v { font-size: 36px; }
   .sw-skills li { grid-template-columns: 64px 1fr; }
 }
+.sw-brand { min-width: 0; }
+.sw-mark { flex-shrink: 0; }
+.sw-brand-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sw-actions { flex-shrink: 0; }

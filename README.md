@@ -79,6 +79,7 @@ Open **https://your-site.vercel.app/admin** and enter your password.
 ### Content tabs
 | Tab | What you can change |
 |---|---|
+| **Inbox** | Every contact-form message, with **unread badge**, mark read/unread, **Reply by email**, copy email, delete, plus **Notification setup** and a **Send test notification** button |
 | **Site & SEO** | Title, Google description, keywords, site address, favicon, share image, Google Analytics |
 | **Profile & Hero** | Photo, name, title, tagline, **typing-animation roles**, **availability badge**, button texts, time zone, contacts, socials |
 | **Menu & Pages** | Use the switch on each row to show or hide a section (e.g. **Blog**), and rename the menu items |
@@ -86,7 +87,7 @@ Open **https://your-site.vercel.app/admin** and enter your password.
 | **Resume** | Experience, education, skills, **tech stack**, **certifications**, resume PDF |
 | **Portfolio** | Projects with screenshot, link, **description, tech tags, year, Featured** (Featured projects show bigger) |
 | **Blog** | Posts with cover, date and link |
-| **Contact** | Big call-to-action line, header button text, map, contact form |
+| **Contact** | Big call-to-action line, header button text, map, contact form, **success title / message / “Send another” text** |
 | **Features** | **WhatsApp chat button**, back-to-top button, reading progress bar, footer text |
 | **Backup & History** | **Version history** (bring back any earlier Publish), download or restore a backup, undo all changes |
 
@@ -96,7 +97,23 @@ Open **https://your-site.vercel.app/admin** and enter your password.
 - Uploaded images are compressed to WebP automatically.
 - **Publish** (or Ctrl/Cmd + S) saves everything in one commit, and Vercel updates the site in about a minute.
 
-## 4. Edit on your own computer (optional)
+## 4. Contact form notifications (WhatsApp, email, Admin)
+
+Every message sent from your contact form goes to up to 3 places at once:
+
+| Where | How to turn it on | Cost |
+|---|---|---|
+| **Admin → Inbox** (with a bell badge, sound and browser pop-up while the Admin is open) | Vercel → your project → **Storage** → **Create Database** → **Upstash for Redis** → connect it to this project. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` itself. **Redeploy**. | Free |
+| **WhatsApp** on your phone | Open [CallMeBot’s WhatsApp page](https://www.callmebot.com/blog/free-api-whatsapp-messages/), save the bot number shown there, and send it *“I allow callmebot to send me messages”* on WhatsApp. It replies with your API key. Add `WHATSAPP_PHONE` (e.g. `+919876543210`) and `CALLMEBOT_API_KEY` in Vercel → Settings → Environment Variables. **Redeploy**. | Free (personal use) |
+| **Email** | Your **Web3Forms access key** in Admin → Contact → Contact form (already set up). Optional server-side backup: `RESEND_API_KEY` + `NOTIFY_EMAIL` from [resend.com](https://resend.com). | Free |
+
+Then open **Admin → Inbox → Send test notification** to check WhatsApp and email.
+
+- After sending, visitors see a **“Message sent, Priya!”** panel inside the form, drawn in the current template’s own colours, fonts and buttons (a red one if it fails).
+- Spam protection: a hidden bot-trap field and a limit of 5 messages per visitor per 10 minutes.
+- The messages are stored in your private Redis database, not in GitHub, so they never appear in your public repo.
+
+## 5. Edit on your own computer (optional)
 
 ```bash
 npm run dev
@@ -127,4 +144,6 @@ In this mode, Publish writes directly into `content.json` and `assets/uploads/`.
 | Publish fails with GitHub 401/403 | The token is wrong, expired, or doesn't have **Contents: Read and write** on this repo. |
 | Publish fails with GitHub 404 | Check the spelling of `GITHUB_REPO`, `GITHUB_BRANCH` (main or master?) and `GITHUB_DIR`. |
 | The live site didn't change | Wait about a minute. Vercel → Deployments should show a new build from the "(via admin)" commit. |
+| WhatsApp test says “failed: … APIKey is invalid” | Check `CALLMEBOT_API_KEY` and that `WHATSAPP_PHONE` is the same number you activated (with country code), then redeploy. |
+| Inbox says “Not set up: add Upstash Redis” | Connect Upstash for Redis to the project (Storage tab) and redeploy. |
 | "The admin API could not be reached" | The `api/` folder or `vercel.json` didn't get pushed, or the Vercel Root Directory points to the wrong folder. |

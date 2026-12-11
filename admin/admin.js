@@ -16,7 +16,8 @@
     tab: 'design',
     lastPage: 'about',
     open: {},      // which list items are expanded
-    previewOn: window.innerWidth > 1100
+    previewOn: window.innerWidth > 1100,
+    inbox: { messages: [], unread: 0, channels: null, loaded: false, filter: 'all', open: {}, error: null, seen: null }
   };
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -200,6 +201,10 @@
     chromeReady = true;
 
     $('#publishBtn').addEventListener('click', publish);
+    $('#inboxBtn').addEventListener('click', function () { switchTab('inbox'); });
+    loadInbox(true);
+    setInterval(function () { if (!document.hidden) loadInbox(); }, 45000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) loadInbox(); });
     $('#logoutBtn').addEventListener('click', function () {
       if (isDirty() && !confirm('You have unpublished changes. They are kept as a draft in this browser. Log out?')) return;
       logout();
@@ -277,7 +282,8 @@
     var nav = $('#tabs');
     nav.innerHTML = '';
     SCHEMA.forEach(function (t) {
-      nav.appendChild(el('button', { class: 'tab' + (t.id === state.tab ? ' active' : ''), onclick: function () { switchTab(t.id); } }, [icon(t.icon), t.label]));
+      var badge = t.id === 'inbox' && state.inbox.unread ? el('span', { class: 'tab-badge', text: String(state.inbox.unread > 99 ? '99+' : state.inbox.unread) }) : null;
+      nav.appendChild(el('button', { class: 'tab' + (t.id === state.tab ? ' active' : ''), onclick: function () { switchTab(t.id); } }, [icon(t.icon), t.label, badge]));
     });
   }
 
@@ -312,7 +318,8 @@
         }}, [icon('eye-outline'), 'Show it on my site'])
       ]));
     }
-    if (t.custom === 'tools') renderTools(inner);
+    if (t.custom === 'inbox') renderInbox(inner);
+    else if (t.custom === 'tools') renderTools(inner);
     else if (t.custom === 'design') renderDesign(inner);
     else renderFields(t.fields, state.content, inner, t.id);
     ed.appendChild(inner);
@@ -818,6 +825,186 @@
   }
 
   // ----- tools tab -----
+  // ---------------- inbox (contact form messages) ----------------
+  var baseTitle = document.title;
+  function timeAgo(iso) {
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    if (s < 604800) return Math.floor(s / 86400) + ' d ago';
+    return new Date(iso).toLocaleDateString();
+  }
+  function beep() {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      var ctx = new A(), o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(880, ctx.currentTime); o.frequency.setValueAtTime(1320, ctx.currentTime + 0.12);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.36);
+    } catch (e) { /* no audio */ }
+  }
+  function updateInboxBadges() {
+    var n = state.inbox.unread, b = $('#bellBadge');
+    b.hidden = !n; b.textContent = n > 99 ? '99+' : String(n);
+    $('#inboxBtn').classList.toggle('has-new', !!n);
+    document.title = (n ? '(' + n + ') ' : '') + baseTitle;
+    renderTabs();
+  }
+  function applyInbox(d) {
+    var ib = state.inbox;
+    ib.messages = d.messages || ib.messages; ib.channels = d.channels || ib.channels;
+    ib.unread = ib.messages.filter(function (m) { return !m.read; }).length;
+    ib.loaded = true; ib.error = null;
+  }
+  function loadInbox(first) {
+    return api('messages').then(function (d) {
+      var ib = state.inbox, before = ib.seen;
+      applyInbox(d);
+      var fresh = before ? ib.messages.filter(function (m) { return !m.read && !before[m.id]; }) : [];
+      ib.seen = {}; ib.messages.forEach(function (m) { ib.seen[m.id] = 1; });
+      if (fresh.length) alertNew(fresh);
+      updateInboxBadges();
+      if (state.tab === 'inbox' && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) renderEditor(true);
+    }).catch(function (e) {
+      state.inbox.error = e.message;
+      if (first) state.inbox.loaded = true;
+      if (state.tab === 'inbox') renderEditor(true);
+    });
+  }
+  function alertNew(list) {
+    var m = list[0], who = list.length > 1 ? list.length + ' new messages' : 'New message from ' + m.name;
+    toast('📩 ' + who, 'ok', 6000);
+    beep();
+    try {
+      if (window.Notification && Notification.permission === 'granted') {
+        var n = new Notification(who, { body: list.length > 1 ? 'Open the Inbox to read them.' : m.message.slice(0, 140), tag: 'pf-' + m.id, icon: '../assets/images/my-avatar.png' });
+        n.onclick = function () { window.focus(); switchTab('inbox'); n.close(); };
+      }
+    } catch (e) { /* notifications blocked */ }
+  }
+  function inboxAct(action, ids, msg) {
+    var ib = state.inbox, set = {};
+    [].concat(ids || []).forEach(function (i) { set[i] = 1; });
+    // optimistic update
+    if (action === 'read' || action === 'unread') ib.messages.forEach(function (m) { if (set[m.id]) m.read = action === 'read'; });
+    if (action === 'readAll') ib.messages.forEach(function (m) { m.read = true; });
+    if (action === 'delete') ib.messages = ib.messages.filter(function (m) { return !set[m.id]; });
+    ib.unread = ib.messages.filter(function (m) { return !m.read; }).length;
+    updateInboxBadges(); renderEditor(true);
+    return api('messages', { method: 'POST', body: { action: action, ids: Object.keys(set) } })
+      .then(function (d) { applyInbox(d); updateInboxBadges(); if (msg) toast(msg, 'ok'); })
+      .catch(function (e) { toast(e.message, 'error', 6000); loadInbox(); });
+  }
+
+  function chip(on, label, value) {
+    return el('div', { class: 'chan ' + (on === true ? 'on' : on === 'warn' ? 'warn' : 'off') }, [
+      icon(on === true ? 'checkmark-circle' : on === 'warn' ? 'alert-circle' : 'close-circle'),
+      el('div', {}, [el('b', { text: label }), el('span', { text: value })])
+    ]);
+  }
+
+  function renderInbox(root) {
+    var ib = state.inbox, ch = ib.channels || (state.status && state.status.notify) || { inbox: 'none', whatsapp: false, email: false };
+    var form = ((state.content.contact || {}).form) || {};
+    var w3 = !!String(form.web3formsKey || '').trim();
+    var perm = window.Notification ? Notification.permission : 'unsupported';
+
+    // ---- notification status / setup ----
+    var chips = el('div', { class: 'chans' }, [
+      chip(ch.inbox !== 'none' ? true : false, 'Admin inbox', ch.inbox === 'redis' ? 'On: saved in Upstash Redis' : ch.inbox === 'local' ? 'On: saved on this computer' : 'Not set up: add Upstash Redis'),
+      chip(ch.whatsapp, 'WhatsApp', ch.whatsapp ? 'On: sent to your WhatsApp' : 'Not set up'),
+      chip(w3 || ch.email ? true : false, 'Email', [w3 ? 'Web3Forms' : '', ch.email ? 'Resend' : ''].filter(Boolean).join(' + ') || 'Not set up'),
+      chip(perm === 'granted' ? true : 'warn', 'Browser alerts', perm === 'granted' ? 'On while the Admin is open' : perm === 'denied' ? 'Blocked in browser settings' : perm === 'unsupported' ? 'Not supported here' : 'Off')
+    ]);
+    var actions = el('div', { class: 'row-actions' }, [
+      el('button', { class: 'btn small', type: 'button', onclick: function (e) {
+        var b = e.currentTarget; b.disabled = true;
+        api('messages', { method: 'POST', body: { action: 'test' } }).then(function (d) {
+          var n = d.notified || {};
+          var txt = 'WhatsApp: ' + n.whatsapp + ' · Email (Resend): ' + n.email;
+          toast(/failed/.test(txt) ? txt : (n.whatsapp === 'sent' || n.email === 'sent' ? 'Test sent! ' + txt : 'Nothing is set up to send yet. ' + txt), /failed/.test(txt) ? 'error' : 'ok', 9000);
+        }).catch(function (err) { toast(err.message, 'error'); }).then(function () { b.disabled = false; });
+      }}, [icon('paper-plane-outline'), 'Send test notification']),
+      perm === 'default' ? el('button', { class: 'btn small', type: 'button', onclick: function () {
+        Notification.requestPermission().then(function () { renderEditor(true); });
+      }}, [icon('notifications-outline'), 'Turn on browser alerts']) : null
+    ]);
+    var steps = el('ol', { class: 'steps' }, [
+      el('li', { html: '<b>Admin inbox</b>: in Vercel open your project → <b>Storage</b> → <b>Create Database</b> → <b>Upstash for Redis</b> (free) → connect it to this project. Vercel adds <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> for you. Then <b>Redeploy</b>.' }),
+      el('li', { html: '<b>WhatsApp</b> (free, CallMeBot): open <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">callmebot.com WhatsApp page</a>, save the bot number it shows, and send it <i>“I allow callmebot to send me messages”</i> on WhatsApp. It replies with your API key. In Vercel → Settings → Environment Variables add <code>WHATSAPP_PHONE</code> (e.g. <code>+919876543210</code>) and <code>CALLMEBOT_API_KEY</code>, then <b>Redeploy</b>.' }),
+      el('li', { html: '<b>Email</b>: put your Web3Forms access key in <b>Contact → Contact form</b> (free, emails go to the address you registered). Optional backup from the server: add <code>RESEND_API_KEY</code> and <code>NOTIFY_EMAIL</code> (resend.com, free).' }),
+      el('li', { html: '<b>Browser alerts</b>: click <b>Turn on browser alerts</b>. While this Admin is open you get a pop-up and a sound for each new message (checked every 45 seconds).' })
+    ]);
+    var allOn = ch.inbox !== 'none' && ch.whatsapp && (w3 || ch.email);
+    var setup = el('details', { class: 'tool notify-setup', open: !allOn }, [
+      el('summary', {}, [icon('settings-outline'), el('b', { text: 'Notification setup' }), el('span', { class: 'muted', text: allOn ? ' All set' : ' Some channels are not set up' })]),
+      el('div', { class: 'notify-body' }, [chips, actions, steps])
+    ]);
+    root.appendChild(setup);
+
+    // ---- toolbar ----
+    var unread = ib.unread, total = ib.messages.length;
+    var seg = el('div', { class: 'segmented inbox-filter' }, [
+      el('button', { type: 'button', class: ib.filter === 'all' ? 'active' : '', text: 'All (' + total + ')', onclick: function () { ib.filter = 'all'; renderEditor(true); } }),
+      el('button', { type: 'button', class: ib.filter === 'unread' ? 'active' : '', text: 'Unread (' + unread + ')', onclick: function () { ib.filter = 'unread'; renderEditor(true); } })
+    ]);
+    root.appendChild(el('div', { class: 'inbox-bar' }, [
+      seg, el('div', { class: 'spacer' }),
+      unread ? el('button', { class: 'btn small', type: 'button', onclick: function () { inboxAct('readAll', [], 'All marked as read'); } }, [icon('checkmark-done-outline'), 'Mark all read']) : null,
+      el('button', { class: 'icon-btn', type: 'button', title: 'Refresh', 'aria-label': 'Refresh', onclick: function () { loadInbox().then(function () { toast('Inbox updated', 'ok', 1500); }); } }, [icon('refresh-outline')])
+    ]));
+
+    if (ib.error) root.appendChild(el('p', { class: 'error', text: 'Could not load messages: ' + ib.error }));
+    if (!ib.loaded) { root.appendChild(el('p', { class: 'muted', text: 'Loading messages…' })); return; }
+
+    var list = ib.messages.filter(function (m) { return ib.filter === 'all' || !m.read; });
+    if (!list.length) {
+      root.appendChild(el('div', { class: 'inbox-empty' }, [
+        icon(ib.filter === 'unread' ? 'checkmark-done-circle-outline' : 'mail-open-outline'),
+        el('b', { text: ib.filter === 'unread' ? 'You’re all caught up' : 'No messages yet' }),
+        el('span', { class: 'muted', text: ch.inbox === 'none' ? 'Set up the Admin inbox above to keep messages here.' : 'Messages from your contact form will show up here.' })
+      ]));
+      return;
+    }
+
+    var wrap = el('div', { class: 'inbox-list' });
+    list.forEach(function (m) {
+      var open = !!ib.open[m.id];
+      var head = el('button', { type: 'button', class: 'msg-head', 'aria-expanded': String(open), onclick: function () {
+        ib.open[m.id] = !open;
+        if (!open && !m.read) inboxAct('read', [m.id]); else renderEditor(true);
+      }}, [
+        el('span', { class: 'msg-avatar', text: (m.name || '?').trim().charAt(0).toUpperCase() }),
+        el('span', { class: 'msg-main' }, [
+          el('span', { class: 'msg-top' }, [el('b', { class: 'msg-name', text: m.name }), el('span', { class: 'msg-time', text: timeAgo(m.at), title: new Date(m.at).toLocaleString() })]),
+          el('span', { class: 'msg-email', text: m.email }),
+          open ? null : el('span', { class: 'msg-preview', text: m.message })
+        ]),
+        icon(open ? 'chevron-up-outline' : 'chevron-down-outline')
+      ]);
+      var item = el('article', { class: 'msg' + (m.read ? '' : ' unread') + (open ? ' open' : '') }, [head]);
+      if (open) {
+        var quote = '\n\n---\nOn ' + new Date(m.at).toLocaleString() + ', ' + m.name + ' wrote:\n' + m.message.split('\n').map(function (l) { return '> ' + l; }).join('\n');
+        var mailto = 'mailto:' + encodeURIComponent(m.email) + '?subject=' + encodeURIComponent('Re: your message') + '&body=' + encodeURIComponent('Hi ' + (m.name || '').split(' ')[0] + ',' + quote);
+        item.appendChild(el('div', { class: 'msg-body' }, [
+          el('div', { class: 'msg-text', text: m.message }),
+          m.page ? el('p', { class: 'muted small-note', text: 'Sent from ' + m.page }) : null,
+          el('div', { class: 'row-actions' }, [
+            el('a', { class: 'btn small primary', href: mailto }, [icon('arrow-undo-outline'), 'Reply by email']),
+            el('button', { class: 'btn small', type: 'button', onclick: function () {
+              (navigator.clipboard ? navigator.clipboard.writeText(m.email) : Promise.reject()).then(function () { toast('Email copied', 'ok', 1500); }, function () { prompt('Copy the email:', m.email); });
+            }}, [icon('copy-outline'), 'Copy email']),
+            el('button', { class: 'btn small', type: 'button', onclick: function () { ib.open[m.id] = false; inboxAct(m.read ? 'unread' : 'read', [m.id]); } }, [icon(m.read ? 'mail-unread-outline' : 'mail-open-outline'), m.read ? 'Mark unread' : 'Mark read']),
+            el('button', { class: 'btn small danger', type: 'button', onclick: function () { if (confirm('Delete this message from ' + m.name + '?')) inboxAct('delete', [m.id], 'Message deleted'); } }, [icon('trash-outline'), 'Delete'])
+          ])
+        ]));
+      }
+      wrap.appendChild(item);
+    });
+    root.appendChild(wrap);
+  }
+
   function renderTools(root) {
     var s = state.status || {};
 

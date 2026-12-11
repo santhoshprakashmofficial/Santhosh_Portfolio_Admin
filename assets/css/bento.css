@@ -268,3 +268,7 @@ html[data-template="bento"] { scroll-behavior: smooth; scroll-padding-top: 100px
   .bt-cta-tile { padding: 28px; }
   .bt-cta .bt-btn { flex: 1 1 auto; }
 }
+@media (max-width: 900px) {
+  .bt-bar { padding: 6px; }
+  .bt-burger { background: var(--tile-2); }
+}

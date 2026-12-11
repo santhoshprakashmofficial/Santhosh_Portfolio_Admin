@@ -1,4 +1,5 @@
 const { config, mode, send } = require('./_lib');
+const { channels } = require('./_inbox');
 
 module.exports = async (req, res) => {
   const c = config();
@@ -7,6 +8,7 @@ module.exports = async (req, res) => {
     passwordSet: Boolean(c.password),
     repo: c.repo || null,
     branch: c.branch,
-    dir: c.dir || null
+    dir: c.dir || null,
+    notify: channels()
   });
 };

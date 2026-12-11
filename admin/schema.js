@@ -9,6 +9,9 @@ window.ADMIN_SCHEMA = [
     fields: []
   },
   {
+    id: 'inbox', label: 'Inbox', icon: 'mail-unread-outline', page: null, custom: 'inbox', fields: []
+  },
+  {
     id: 'site', label: 'Site & SEO', icon: 'globe-outline', page: null,
     fields: [
       { key: 'site', type: 'object', fields: [
@@ -227,13 +230,15 @@ window.ADMIN_SCHEMA = [
         { key: 'form', type: 'object', section: true, label: 'Contact form', fields: [
           { key: 'enabled', type: 'toggle', label: 'Show form' },
           { key: 'heading', type: 'text', label: 'Heading' },
-          { key: 'web3formsKey', type: 'text', label: 'Web3Forms access key', help: 'Messages are emailed to the address registered with this key at web3forms.com.' },
+          { key: 'web3formsKey', type: 'text', label: 'Web3Forms access key (email)', help: 'Messages are emailed to the address registered with this key at web3forms.com. Every message also lands in Admin → Inbox, and on WhatsApp if you set that up (see Inbox → Notification setup).' },
           { key: 'emailSubject', type: 'text', label: 'Email subject you receive' },
           { key: 'namePlaceholder', type: 'text', label: 'Name box placeholder' },
           { key: 'emailPlaceholder', type: 'text', label: 'Email box placeholder' },
           { key: 'messagePlaceholder', type: 'text', label: 'Message box placeholder' },
           { key: 'buttonText', type: 'text', label: 'Button text' },
-          { key: 'successMessage', type: 'text', label: 'Message after sending' },
+          { key: 'successTitle', type: 'text', label: 'Success title', placeholder: 'Message sent!', help: 'Shown inside the form after sending, with the visitor’s first name, e.g. “Message sent, Priya!”' },
+          { key: 'successMessage', type: 'text', label: 'Success message' },
+          { key: 'againText', type: 'text', label: '“Send another” button text', placeholder: 'Send another message' },
           { key: 'errorMessage', type: 'text', label: 'Message if sending fails' }
         ]}
       ]}

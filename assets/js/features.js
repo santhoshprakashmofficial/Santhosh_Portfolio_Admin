@@ -29,7 +29,50 @@
   }
   window.pfToast = toast;
 
-  // ---------- contact form (Web3Forms, stays on page) ----------
+  // ---------- contact form ----------
+  // Sends every message to /api/contact (Admin inbox + WhatsApp + optional email)
+  // and to Web3Forms (email) when an access key is set. Success = either one delivered.
+  // The result is shown inside the form, styled by the active template.
+  var B = d.body;
+  function postJson(url, data) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) { var e = new Error(j.error || j.message || 'HTTP ' + r.status); e.status = r.status; throw e; } return j; }); });
+  }
+  function settle(p) { return p.then(function (v) { return { ok: true, v: v }; }, function (e) { return { ok: false, e: e }; }); }
+
+  function showResult(form, ok, text, who) {
+    var old = $('.pf-sent', form); if (old) old.remove();
+    var name = String(who || '').trim().split(/\s+/)[0].slice(0, 30);
+    var box = d.createElement('div');
+    box.className = 'pf-sent ' + (ok ? 'pf-sent-ok' : 'pf-sent-err');
+    box.setAttribute('role', ok ? 'status' : 'alert');
+    box.setAttribute('tabindex', '-1');
+    var title = ok ? (B.getAttribute('data-sent-title') || 'Message sent!') : 'Not sent';
+    var shape = /\btpl-(terminal|ide|shell|cyber|brutalist|swiss|blueprint)\b/.test(B.className) ? '<rect x="2" y="2" width="48" height="48" rx="5"/>' : '<circle cx="26" cy="26" r="24"/>';
+    box.innerHTML =
+      '<div class="pf-sent-icon" aria-hidden="true"><svg viewBox="0 0 52 52">' + shape +
+      (ok ? '<path d="M15 27l7 7 15-16"/>' : '<path d="M18 18l16 16M34 18L18 34"/>') + '</svg></div>' +
+      '<p class="pf-sent-code">' + (ok ? '&gt; POST /contact → 200 OK · message delivered' : '&gt; POST /contact → error · not delivered') + '</p>' +
+      '<h3 class="pf-sent-title"></h3><p class="pf-sent-text"></p>' +
+      '<button type="button" class="pf-sent-btn"></button>';
+    $('.pf-sent-title', box).textContent = ok && name ? title.replace(/[!.\s]*$/, '') + ', ' + name + '!' : title;
+    $('.pf-sent-text', box).textContent = text;
+    var again = $('.pf-sent-btn', box);
+    var fbtn = $('[data-form-btn]', form);
+    if (fbtn) again.className = fbtn.className.replace(/\bpf-sending\b/, '') + ' pf-sent-btn';
+    again.textContent = ok ? (B.getAttribute('data-sent-again') || 'Send another message') : 'Try again';
+    again.addEventListener('click', function () {
+      form.classList.remove('pf-is-sent'); box.remove();
+      var first = $('[data-form-input]', form); if (first) first.focus();
+    });
+    form.style.setProperty('--pf-form-h', form.offsetHeight + 'px');
+    form.appendChild(box);
+    form.classList.add('pf-is-sent');
+    requestAnimationFrame(function () { box.classList.add('in'); box.focus({ preventScroll: true }); });
+    var r = form.getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.6) form.scrollIntoView({ behavior: animate ? 'smooth' : 'auto', block: 'center' });
+  }
+
   $$('[data-form]').forEach(function (form) {
     var btn = $('[data-form-btn]', form);
     var check = function () { if (btn) btn.disabled = !form.checkValidity(); };
@@ -38,15 +81,27 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) return;
-      if (preview) { toast('Preview only: the form works on your live site.'); return; }
+      var okText = form.dataset.success || 'Thanks! I’ll get back to you soon.';
+      var errText = form.dataset.error || 'Something went wrong. Please try again.';
+      if (preview) { showResult(form, true, okText + ' (Preview only: on your live site the message is really sent.)', ($('[name=fullname]', form) || {}).value); return; }
       var label = btn && $('span', btn), original = label ? label.textContent : '';
-      if (btn) btn.disabled = true;
+      if (btn) { btn.disabled = true; btn.classList.add('pf-sending'); }
       if (label) label.textContent = 'Sending...';
-      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (data) { if (!r.ok || data.success === false) throw new Error(data.message); }); })
-        .then(function () { form.reset(); toast(form.dataset.success || 'Message sent successfully!'); })
-        .catch(function () { toast(form.dataset.error || 'Something went wrong. Please try again.', true); })
-        .then(function () { if (label) label.textContent = original; check(); });
+      var fd = new FormData(form);
+      var data = { name: fd.get('fullname') || fd.get('name'), email: fd.get('email'), message: fd.get('message'), botcheck: fd.get('botcheck') ? 1 : '', page: location.href.split('#')[0], site: B.getAttribute('data-site-name') || '' };
+      var key = String(fd.get('access_key') || '').trim();
+      var jobs = [settle(postJson('/api/contact', data))];
+      if (key && !data.botcheck) jobs.push(settle(fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: fd })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error(j.message); return j; }); })));
+      Promise.all(jobs).then(function (res) {
+        var ok = res.some(function (x) { return x.ok; });
+        var limited = res[0] && !res[0].ok && res[0].e && res[0].e.status === 429;
+        if (ok) form.reset();
+        showResult(form, ok, ok ? okText : (limited ? res[0].e.message : errText), data.name);
+      }).then(function () {
+        if (btn) btn.classList.remove('pf-sending');
+        if (label) label.textContent = original; check();
+      });
     });
   });
 

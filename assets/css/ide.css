@@ -302,11 +302,11 @@ kbd { display: inline-block; padding: 1px 6px; border-radius: 4px; border: 1px s
 @media (max-width: 900px) {
   .ide-app { grid-template-columns: minmax(0, 1fr); }
   .ide-activity { display: none; }
-  .ide-burger { display: grid; order: 0; }
+  .ide-burger { display: grid; order: 99; margin-left: 2px; }
   .ide-dots { display: none; }
   .ide-titlebar { gap: 8px; padding: 0 8px; }
-  .ide-search { margin-inline: 4px; }
-  .ide-explorer { position: fixed; top: 40px; left: 0; z-index: 55; width: min(300px, 84vw); height: calc(100vh - 64px); transform: translateX(-102%); transition: transform .28s ease; box-shadow: 20px 0 50px rgba(0, 0, 0, .35); }
+  .ide-search { margin-inline: 0 auto; flex: 1 1 auto; max-width: 460px; }
+  .ide-explorer { position: fixed; top: 40px; right: 0; left: auto; z-index: 55; width: min(300px, 84vw); height: calc(100vh - 64px); transform: translateX(102%); transition: transform .28s ease; box-shadow: -20px 0 50px rgba(0, 0, 0, .35); border-left: 1px solid var(--line); }
   .ide-explorer.open { transform: none; }
   .ide-explorer a { padding-block: 8px; font-size: 14px; }
   .ide-apptitle { display: none; }
