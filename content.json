@@ -9,8 +9,8 @@
     "googleAnalyticsId": ""
   },
   "theme": {
-    "template": "aurora",
-    "mode": "dark",
+    "template": "skeuo",
+    "mode": "light",
     "allowToggle": true,
     "palette": "gold",
     "accent": "#ffdb70",
@@ -34,12 +34,13 @@
   "profile": {
     "name": "Santhosh Prakash M",
     "title": "Software Engineer",
-    "avatar": "assets/images/my-avatar.png",
+    "avatar": "assets/uploads/my-new-avatar-eovkq.webp",
     "tagline": "I build fast, beautiful Shopify & WordPress websites that turn visitors into customers.",
     "roles": [
       "Shopify Developer",
       "WordPress Developer",
-      "Frontend Developer",
+      "Software Engineer",
+      "Frontend Web Developer",
       "Website Optimizer"
     ],
     "availability": {
@@ -345,7 +346,7 @@
         "description": "",
         "tags": [],
         "year": "",
-        "featured": true,
+        "featured": false,
         "note": ""
       },
       {
@@ -356,7 +357,7 @@
         "description": "",
         "tags": [],
         "year": "",
-        "featured": true,
+        "featured": false,
         "note": ""
       },
       {
@@ -473,16 +474,7 @@
   },
   "blog": {
     "heading": "Blogs",
-    "posts": [
-      {
-        "title": "New post",
-        "category": "",
-        "date": "2026-12-12",
-        "image": "assets/uploads/blog-1-t9bu2.webp",
-        "excerpt": "",
-        "url": ""
-      }
-    ]
+    "posts": []
   },
   "contact": {
     "heading": "Contact",
