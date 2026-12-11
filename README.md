@@ -52,7 +52,7 @@ Vercel → **Deployments** → the ⋯ menu on the latest deployment → **Redep
 Open **https://your-site.vercel.app/admin** and enter your password.
 
 ### Theme & Design
-- **13 complete templates.** Click one and the whole site changes; your content carries over.
+- **16 complete templates.** Click one and the whole site changes; your content carries over.
   | Template | Style |
   |---|---|
   | **Classic** | Your original card layout: profile sidebar and tabbed pages |
@@ -68,9 +68,13 @@ Open **https://your-site.vercel.app/admin** and enter your password.
   | **Bauhaus** | Primary-colour blocks and pure geometry: circles, squares and triangles |
   | **Retro-Futurism** | The 70s future: striped sunset, rounded TV frame, starbursts, stripes |
   | **Cyberpunk** | Neon on black, HUD frames, cut corners, scanlines and a glitching name |
+  | **IDE (Code Editor)** | The site is a VS Code-style editor: file explorer, tabs, breadcrumbs, a code file that types itself, foldable JSON resume, a git-branch project filter and a **Ctrl/⌘+K command palette** for searching the site |
+  | **Hacker Shell** | Matrix code rain, a boot-up sequence (first visit only), CRT scanlines and a **working terminal**: visitors type `help`, `about`, `skills`, `projects`, `contact`, `sudo hire-me` and more, with Tab-complete and ↑/↓ history |
+  | **Blueprint** | An engineering drawing: grid paper and rulers, a **crosshair cursor with live X/Y coordinates**, circuit traces that draw themselves with moving signals, dimension lines, skill gauges and title-block project cards |
 - **10 colour palettes** (Gold, Ocean, Emerald, Violet, Sunset, Rose, Lime, Crimson, Royal, Mono), or pick any two colours yourself.
 - **Dark / Light / Auto mode.** Auto follows the visitor's device setting. You can also show a light/dark switch to visitors; their choice is remembered.
-- **9 font pairs**, corner style (Rounded / Soft / Sharp), animations on or off, and a Custom CSS box.
+- **Interactive extras** on many templates: 3D tilt cards, magnetic buttons, animated counters and bars, scroll-reveal. They turn off automatically when *Animations* is off or the visitor's device asks for reduced motion.
+- **Font pairs**, corner style (Rounded / Soft / Sharp), animations on or off, and a Custom CSS box.
 
 ### Content tabs
 | Tab | What you can change |

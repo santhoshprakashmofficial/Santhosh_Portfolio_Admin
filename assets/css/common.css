@@ -69,3 +69,9 @@
 /* never allow sideways scrolling on phones */
 html[data-template]:not([data-template="classic"]) { overflow-x: clip; }
 body:not(.tpl-classic) { overflow-x: clip; }
+
+/* hamburger: always perfectly centred lines, always at the right edge of the header */
+[data-nav-toggle] { align-items: center !important; justify-content: center !important; flex-shrink: 0; }
+@media (max-width: 900px) {
+  .au-actions, .bt-actions, .ed-actions, .sw-actions, .tm-actions, .nb-actions, .k-actions, .sh-actions, .bp-actions { margin-left: auto !important; }
+}

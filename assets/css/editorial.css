@@ -228,3 +228,4 @@ a.ed-org { border-bottom: 1px solid currentColor; }
   .ed-details li { grid-template-columns: 1fr; gap: 4px; }
   .ed-cta .ed-btn { flex: 1 1 auto; justify-content: space-between; }
 }
+@media (max-width: 560px) { .ed-brand { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .ed-header-in { gap: 12px; } }

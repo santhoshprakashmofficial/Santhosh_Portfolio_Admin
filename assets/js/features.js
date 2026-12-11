@@ -147,12 +147,13 @@
   var spyLinks = $$('[data-spy] a[href^="#"]');
   if (spyLinks.length && 'IntersectionObserver' in window) {
     var map = {};
-    spyLinks.forEach(function (a) { var s = d.getElementById(a.getAttribute('href').slice(1)); if (s) map[s.id] = a; });
+    spyLinks.forEach(function (a) { var s = d.getElementById(a.getAttribute('href').slice(1)); if (s) (map[s.id] = map[s.id] || []).push(a); });
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting && map[en.target.id]) {
           spyLinks.forEach(function (a) { a.classList.remove('active'); });
-          map[en.target.id].classList.add('active');
+          map[en.target.id].forEach(function (a) { a.classList.add('active'); });
+          d.dispatchEvent(new CustomEvent('pf:section', { detail: en.target.id }));
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -236,6 +237,24 @@
     }
     tick(); setInterval(tick, 15000);
   });
+
+  // ---------- 3D tilt cards [data-tilt] and magnetic buttons [data-magnetic] ----------
+  if (animate && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('[data-tilt]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+    $$('[data-magnetic]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
 
   // footer year
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
