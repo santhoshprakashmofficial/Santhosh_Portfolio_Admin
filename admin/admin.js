@@ -299,7 +299,19 @@
     var t = tabDef();
     var inner = el('div', { class: 'editor-inner' });
     inner.appendChild(el('h2', { text: t.label }));
-    inner.appendChild(el('p', { class: 'intro', text: t.intro || (t.page && !pageOn(t.page) ? 'This page is currently hidden. Turn it on in "Menu & Pages".' : '') }));
+    if (t.intro) inner.appendChild(el('p', { class: 'intro', text: t.intro }));
+    if (t.page && t.id !== 'profile' && !pageOn(t.page)) {
+      inner.appendChild(el('div', { class: 'hidden-note' }, [
+        icon('eye-off-outline'),
+        el('span', { html: '<b>This section is hidden on your site.</b> Visitors can’t see it and it’s not in the menu.' }),
+        el('button', { class: 'btn small primary', type: 'button', onclick: function () {
+          state.content.pages[t.page] = state.content.pages[t.page] || { label: t.label };
+          state.content.pages[t.page].enabled = true;
+          changed(true);
+          toast(t.label + ' is now shown. Click Publish to put it live.', 'ok', 5000);
+        }}, [icon('eye-outline'), 'Show it on my site'])
+      ]));
+    }
     if (t.custom === 'tools') renderTools(inner);
     else if (t.custom === 'design') renderDesign(inner);
     else renderFields(t.fields, state.content, inner, t.id);
@@ -356,7 +368,13 @@
   function inlineRow(f, obj, path) {
     var row = el('div', { class: 'inline-row' }, [el('div', { class: 'name', text: f.label })]);
     f.fields.forEach(function (x) {
-      if (x.type === 'toggle') row.appendChild(el('div', { class: 'field' }, [toggle(obj, x.key, '')]));
+      if (x.type === 'toggle') {
+        row.classList.toggle('off', obj[x.key] === false);
+        row.appendChild(el('div', { class: 'field' }, [toggle(obj, x.key, obj[x.key] !== false ? 'Shown' : 'Hidden', function (v, lbl) {
+          lbl.textContent = v ? 'Shown' : 'Hidden';
+          row.classList.toggle('off', !v);
+        })]));
+      }
       else row.appendChild(field(x, obj, path + '.' + x.key));
     });
     return row;

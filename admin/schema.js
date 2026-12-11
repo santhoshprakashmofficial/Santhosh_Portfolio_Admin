@@ -58,7 +58,7 @@ window.ADMIN_SCHEMA = [
   },
   {
     id: 'pages', label: 'Menu & Pages', icon: 'menu-outline', page: null,
-    intro: 'Turn whole pages on or off and rename the menu items. On one-page templates these are the sections.',
+    intro: 'Use the switch on each row to show or hide that section on your site and in the menu. You can also rename the menu text.',
     fields: [
       { key: 'pages', type: 'object', fields: ['about', 'resume', 'portfolio', 'blog', 'contact'].map(function (k) {
         return { key: k, type: 'object', inline: true, label: k.charAt(0).toUpperCase() + k.slice(1), fields: [
@@ -198,7 +198,7 @@ window.ADMIN_SCHEMA = [
   },
   {
     id: 'blog', label: 'Blog', icon: 'newspaper-outline', page: 'blog',
-    intro: 'Turn the Blog on in "Menu & Pages" to show it on the site.',
+    intro: 'Posts link to your articles on Medium, LinkedIn, Hashnode or anywhere else.',
     fields: [
       { key: 'blog', type: 'object', fields: [
         { key: 'heading', type: 'text', label: 'Section heading' },

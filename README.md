@@ -52,7 +52,7 @@ Vercel → **Deployments** → the ⋯ menu on the latest deployment → **Redep
 Open **https://your-site.vercel.app/admin** and enter your password.
 
 ### Theme & Design
-- **7 complete templates.** Click one and the whole site changes; your content carries over.
+- **13 complete templates.** Click one and the whole site changes; your content carries over.
   | Template | Style |
   |---|---|
   | **Classic** | Your original card layout: profile sidebar and tabbed pages |
@@ -62,6 +62,12 @@ Open **https://your-site.vercel.app/admin** and enter your password.
   | **Terminal** | Developer style: code-editor tabs, command-line prompts, a git-log timeline and JSON stats |
   | **Neo-Brutal** | Bold and playful: thick outlines, hard shadows, colour blocks, stickers and a spinning badge |
   | **Swiss** | Poster style: strict grid, giant type, bold colour blocks and duotone images |
+  | **Glassmorphism** | Frosted glass panels over a moving colour mesh, with an app-style dock menu (bottom tab bar on phones) |
+  | **Skeuomorphism** | Real-world materials: linen, paper cards, brushed metal header, glossy buttons, taped polaroid photo |
+  | **Brutalism (raw)** | Stark black and white, monospace type, hard rules, underlined links, zero decoration |
+  | **Bauhaus** | Primary-colour blocks and pure geometry: circles, squares and triangles |
+  | **Retro-Futurism** | The 70s future: striped sunset, rounded TV frame, starbursts, stripes |
+  | **Cyberpunk** | Neon on black, HUD frames, cut corners, scanlines and a glitching name |
 - **10 colour palettes** (Gold, Ocean, Emerald, Violet, Sunset, Rose, Lime, Crimson, Royal, Mono), or pick any two colours yourself.
 - **Dark / Light / Auto mode.** Auto follows the visitor's device setting. You can also show a light/dark switch to visitors; their choice is remembered.
 - **9 font pairs**, corner style (Rounded / Soft / Sharp), animations on or off, and a Custom CSS box.
@@ -71,7 +77,7 @@ Open **https://your-site.vercel.app/admin** and enter your password.
 |---|---|
 | **Site & SEO** | Title, Google description, keywords, site address, favicon, share image, Google Analytics |
 | **Profile & Hero** | Photo, name, title, tagline, **typing-animation roles**, **availability badge**, button texts, time zone, contacts, socials |
-| **Menu & Pages** | Show or hide any page or section, and rename the menu items |
+| **Menu & Pages** | Use the switch on each row to show or hide a section (e.g. **Blog**), and rename the menu items |
 | **About** | Text, **number counters**, services, highlights, testimonials, client logos |
 | **Resume** | Experience, education, skills, **tech stack**, **certifications**, resume PDF |
 | **Portfolio** | Projects with screenshot, link, **description, tech tags, year, Featured** (Featured projects show bigger) |
